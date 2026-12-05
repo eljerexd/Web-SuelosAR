@@ -68,6 +68,15 @@ export interface GooglePlayReleaseMetadata {
   publishedAt: string;
 }
 
+export interface GitHubWindowsInstallerDownloadSummary {
+  totalDownloads: number;
+  latestRelease: {
+    version: string;
+    publishedAt: string;
+    downloads: number;
+  } | null;
+}
+
 /** Matches release names/tags used for website releases, e.g. "SuelosAR Web v1.2.0" or "Web_v1.2.0". */
 const WEB_RELEASE_PATTERN = /\bweb\b/i;
 
@@ -112,14 +121,34 @@ async function fetchLatestAppRelease() {
   return releases?.[0] ?? null;
 }
 
-/** GitHub's aggregate .exe asset count; it does not confirm completion or website attribution. */
-export async function getGitHubReportedWindowsInstallerDownloads(): Promise<number | null> {
+function getWindowsInstallerDownloadCount(release: GitHubRelease) {
+  return (release.assets ?? [])
+    .filter((asset) => asset.name.toLowerCase().endsWith(".exe"))
+    .reduce((assetTotal, asset) => assetTotal + (Number.isSafeInteger(asset.download_count) && asset.download_count! >= 0 ? asset.download_count! : 0), 0);
+}
+
+/** GitHub's .exe asset totals; they do not confirm completion or website attribution. */
+export async function getGitHubReportedWindowsInstallerSummary(): Promise<GitHubWindowsInstallerDownloadSummary | null> {
   const releases = await fetchPublishedAppReleases();
   if (!releases) return null;
 
-  return releases.reduce((total, release) => total + (release.assets ?? [])
-    .filter((asset) => asset.name.toLowerCase().endsWith(".exe"))
-    .reduce((assetTotal, asset) => assetTotal + (Number.isSafeInteger(asset.download_count) && asset.download_count! >= 0 ? asset.download_count! : 0), 0), 0);
+  const latestRelease = releases[0];
+  return {
+    totalDownloads: releases.reduce((total, release) => total + getWindowsInstallerDownloadCount(release), 0),
+    latestRelease: latestRelease?.tag_name && latestRelease.published_at
+      ? {
+          version: latestRelease.tag_name,
+          publishedAt: latestRelease.published_at,
+          downloads: getWindowsInstallerDownloadCount(latestRelease),
+        }
+      : null,
+  };
+}
+
+/** GitHub's aggregate .exe asset count across published app releases. */
+export async function getGitHubReportedWindowsInstallerDownloads(): Promise<number | null> {
+  const summary = await getGitHubReportedWindowsInstallerSummary();
+  return summary?.totalDownloads ?? null;
 }
 
 export async function getLatestReleaseMetadata(): Promise<LatestReleaseMetadata | null> {

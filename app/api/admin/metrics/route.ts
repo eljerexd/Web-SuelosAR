@@ -1,4 +1,4 @@
-import { getGitHubReportedWindowsInstallerDownloads } from "@/lib/downloads";
+import { getGitHubReportedWindowsInstallerSummary } from "@/lib/downloads";
 import { hasAdminSession } from "@/lib/admin-session";
 import { getAndroidPlayClickCount, getAndroidPlayClickHistory, getWindowsInstallerDownloadSnapshots } from "@/lib/metrics";
 
@@ -9,16 +9,17 @@ export async function GET() {
   if (!await hasAdminSession()) return new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
 
   try {
-    const [androidGooglePlayButtonClicks, githubReportedInstallerDownloads, androidByDay, windowsSnapshots] = await Promise.all([
+    const [androidGooglePlayButtonClicks, windowsInstallerSummary, androidByDay, windowsSnapshots] = await Promise.all([
       getAndroidPlayClickCount(),
-      getGitHubReportedWindowsInstallerDownloads(),
+      getGitHubReportedWindowsInstallerSummary(),
       getAndroidPlayClickHistory(),
       getWindowsInstallerDownloadSnapshots(),
     ]);
 
     return Response.json({
       androidGooglePlayButtonClicks,
-      githubReportedInstallerDownloads,
+      githubReportedInstallerDownloads: windowsInstallerSummary?.totalDownloads ?? null,
+      githubReportedLatestRelease: windowsInstallerSummary?.latestRelease ?? null,
       androidByDay,
       windowsSnapshots,
     }, { headers: { "Cache-Control": "private, no-store" } });
