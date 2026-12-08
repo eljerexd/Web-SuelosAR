@@ -51,7 +51,7 @@ Otros endpoints de descubrimiento son `app/sitemap.ts`, `app/robots.ts`, `app/ma
 
 ## 4. Shell, diseño y temas
 
-- `app/layout.tsx` es el layout raíz: metadata base, manifest, providers de idioma y tema, skip link, navbar, página, footer y proveedor de Vercel Analytics.
+- `app/layout.tsx` es el layout raíz: metadata base, manifest, providers de idioma y tema, skip link, navbar, página y footer. No monta un proveedor general de analítica; el sitio conserva únicamente los dos contadores agregados descritos en la sección de métricas.
 - `components/layout/navbar.tsx` es el header sticky. Usa `usePathname()` para marcar activa la navegación a `/mapas-de-suelos`; el nombre proviene del diccionario. Idioma y tema están a la derecha.
 - `components/layout/footer.tsx` obtiene copy y enlaces rápidos/legales del diccionario; los enlaces relativos de ancla se adaptan si se está en otra ruta.
 - `styles/tokens.css` contiene tokens CSS de superficie, texto, verde, borde, estado de preparación, foco y sombra. `.dark` redefine los tokens; los componentes deben consumir variables, no introducir paletas separadas.

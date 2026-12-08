@@ -19,7 +19,7 @@ test("contains the required local Next.js structure and i18n foundation", async 
   assert.equal(manifest.scripts.build, "next build");
   assert.match(layout, /lang=\{defaultLocale\}/);
   assert.match(layout, /<I18nProvider>/);
-  assert.match(page, /<Hero \/>/);
+  assert.match(page, /<Hero\s+androidReleaseLabel=\{androidReleaseLabel\}\s+windowsReleaseLabel=\{windowsReleaseLabel\}\s*\/>/);
   assert.match(page, /<Features \/>/);
   assert.match(page, /<ScreenshotGallery \/>/);
   assert.doesNotMatch(page, /<WhySuelosAR \/>/);
@@ -27,7 +27,7 @@ test("contains the required local Next.js structure and i18n foundation", async 
   assert.match(page, /<FinalCta \/>/);
   assert.match(themeProvider, /suelosar-theme/);
   assert.match(dictionaries, /defaultLocale: Locale = "es-AR"/);
-  assert.match(dictionaries, /Explore Buenos Aires soil maps and soil surveys offline with SuelosAR/);
+  assert.match(dictionaries, /Consult 386 Buenos Aires soil surveys in PDF, offline, based on official INTA sources\./);
   assert.match(dictionaries, /cartography published by INTA/);
   assert.match(dictionaries, /Android 10 or later and Windows 10\/11/);
   assert.match(i18nProvider, /useSyncExternalStore/);
