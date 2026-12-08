@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
 },
   category: "GIS Application",
-  referrer: "origin-when-cross-origin",
+  referrer: "strict-origin-when-cross-origin",
   formatDetection: {
     address: false,
     email: false,
