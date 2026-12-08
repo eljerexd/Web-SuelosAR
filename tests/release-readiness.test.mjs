@@ -4,7 +4,7 @@ import test from "node:test";
 
 const root = new URL("../", import.meta.url);
 
-test("download routes handle missing installers without a 404", async () => {
+test("download routes redirect to HTTPS release assets and retain the fallback without proxying installers", async () => {
   const [downloads, route] = await Promise.all([
     readFile(new URL("lib/downloads.ts", root), "utf8"),
     readFile(new URL("app/download/[platform]/route.ts", root), "utf8"),
@@ -12,9 +12,11 @@ test("download routes handle missing installers without a 404", async () => {
 
   assert.match(downloads, /route: "\/download\/android"/);
   assert.match(downloads, /route: "\/download\/windows"/);
-  assert.match(route, /fetch\(assetUrl/);
-  assert.match(route, /download-unavailable/);
-  assert.match(route, /Content-Disposition/);
+  assert.match(downloads, /browser_download_url/);
+  assert.match(downloads, /url\.startsWith\("https:\/\/"\)/);
+  assert.match(downloads, /fallbackUrl/);
+  assert.match(route, /NextResponse\.redirect\(await resolveLatestDownloadUrl\(platform\), 307\)/);
+  assert.doesNotMatch(route, /fetch\(/);
 });
 
 test("legal, discovery, and social metadata routes exist", async () => {

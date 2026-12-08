@@ -95,7 +95,21 @@ test("public layout has no analytics consent UI or general analytics providers",
   const layout = await read("../app/layout.tsx");
   const packageJson = await read("../package.json");
   assert.doesNotMatch(layout, /AnalyticsConsentBanner|AnalyticsSuite|GoogleAnalytics|SpeedInsights/);
+  assert.doesNotMatch(layout, /@vercel\/analytics|<Analytics\s*\/>/);
   assert.doesNotMatch(packageJson, /@vercel\/analytics|@vercel\/speed-insights/);
+});
+
+test("Next.js sends baseline security headers without overriding platform HSTS or enforcing an unreviewed CSP", async () => {
+  const config = await read("../next.config.ts");
+  const documentation = await read("../docs/security-hardening.md");
+
+  assert.match(config, /source:\s*"\/:path\*"/);
+  assert.match(config, /X-Content-Type-Options",\s*value:\s*"nosniff"/);
+  assert.match(config, /X-Frame-Options",\s*value:\s*"DENY"/);
+  assert.match(config, /Referrer-Policy",\s*value:\s*"strict-origin-when-cross-origin"/);
+  assert.match(config, /Permissions-Policy",\s*value:/);
+  assert.doesNotMatch(config, /Strict-Transport-Security|Content-Security-Policy/);
+  assert.match(documentation, /Content-Security-Policy-Report-Only/);
 });
 
 test("download charts use aggregate daily buckets and the Windows snapshot cron is server-authenticated", async () => {
