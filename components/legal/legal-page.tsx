@@ -24,7 +24,7 @@ export function LegalPage({ pageKey }: { pageKey: LegalPageKey }) {
           <p className="mt-5 max-w-3xl text-base leading-7 text-[var(--on-surface-variant)] sm:text-lg sm:leading-8">{page.intro}</p>
           <p className="mt-5 text-sm text-[var(--on-surface-variant)]">
             <span className="font-semibold text-[var(--on-surface)]">{legal.lastUpdated}:</span>{" "}
-            <time dateTime={pageKey === "privacy" ? "2026-11-05" : "2026-07-15"}>{pageKey === "privacy" ? legal.privacyUpdatedDate : legal.updatedDate}</time>
+            <time dateTime={pageKey === "privacy" ? "2026-12-09" : "2026-07-15"}>{pageKey === "privacy" ? legal.privacyUpdatedDate : legal.updatedDate}</time>
           </p>
         </header>
 

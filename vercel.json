@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "feature/windows-install-analytics": false
+    }
+  },
   "crons": [
     {
       "path": "/api/cron/snapshot-installer-downloads",

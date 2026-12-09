@@ -1,6 +1,6 @@
 # SuelosAR aggregate metrics
 
-The website stores two anonymous aggregate metrics: Google Play button clicks grouped by Buenos Aires calendar day, and daily snapshots of GitHub's cumulative `.exe` asset download totals for published application releases. The GitHub value is not a completed-transfer, installation, or website-attribution count. Time-series collection starts when this version is deployed; older daily history cannot be reconstructed from the existing totals.
+The website stores two aggregate metrics: Google Play button clicks grouped by Buenos Aires calendar day, and daily snapshots of GitHub's cumulative `.exe` asset download totals for published application releases. Separately, the Windows desktop app sends a random pseudonymous installation ID and open events to a GA4 web stream through a server endpoint. The GitHub value is not a completed-transfer, installation, or website-attribution count. Time-series collection starts when this version is deployed; older daily history cannot be reconstructed from the existing totals.
 
 ## Upstash Redis (Vercel Marketplace)
 
@@ -10,7 +10,18 @@ The website stores two anonymous aggregate metrics: Google Play button clicks gr
 
 Redis persists the single metric total `suelosar:aggregate:android-google-play-clicks:v1`. A short-lived, global minute-window integer counter enforces a cap of 120 accepted clicks per minute. It expires automatically and has no visitor-specific key, IP address, or identifier.
 
-The chart additionally stores one aggregate hash field per Buenos Aires date at `suelosar:aggregate:android-google-play-clicks:daily:v1`. These are counts only, with no user or request identifiers. The original lifetime total remains available.
+The chart additionally stores one aggregate hash field per Buenos Aires date at `suelosar:aggregate:android-google-play-clicks:daily:v1`. These are counts only, with no user or request identifiers. Global rate-limit keys are short-lived counters, not per-installation records. The original lifetime total remains available.
+
+## Windows desktop openings (GA4 Measurement Protocol)
+
+1. In the existing GA4 property, select or create a **Web data stream** dedicated to Windows desktop events. Copy its `G-...` Measurement ID. This project no longer uses the old public `NEXT_PUBLIC_GA_MEASUREMENT_ID` setting.
+2. In that stream, create a Measurement Protocol API secret. Keep it private; never place it in Flutter, `NEXT_PUBLIC_*`, source control, installer files, or API responses.
+3. In Vercel **Production** environment variables, set `GA4_MEASUREMENT_ID` and `GA4_API_SECRET`. The existing Windows client endpoint is `POST /api/metrics/windows-active`; it has a fixed Google destination, accepts only a bounded body with an installation ID and allowlisted events, uses the existing Upstash credentials for a global request limit, and never logs or stores the installation ID in Redis.
+4. The desktop client creates a random numeric `client_id` and persists it in app preferences, independent from the sync UUID. It sends `app_open` once per UTC date and retries on a later startup/resume if the server does not acknowledge the request. A first-open event is sent once after acknowledgement. GA4 reserves `first_open`, so the endpoint reports this as `windows_first_open`; do not rename it to the reserved event.
+5. In GA4 Explorations, use `Event name` with `Total users` filtered to `app_open` for unique installations that opened during each day or month. Use `windows_first_open` with `Total users` for first-seen installations. Prefer unique users over event count because retries are best-effort and may duplicate event records after an ambiguous network timeout. This is an installation estimate, not a count of people or proof of active foreground usage.
+6. Validate the configured stream and payload with Google's Measurement Protocol validation tooling and then confirm received events in GA4. A successful HTTP response from the production collect endpoint does not by itself prove Google processed an event. Measurement Protocol alone can have partial reporting; it supplements rather than replaces client tagging/SDK collection.
+
+The endpoint includes a session timestamp and a minimal `engagement_time_msec` launch signal so GA4 can classify a launch as active. It does not measure or transmit the app's actual usage duration.
 
 ## Windows download history (Vercel Cron)
 
@@ -27,13 +38,13 @@ Add a server-only `CRON_SECRET` variable in Vercel Production. Generate a long r
 
 Auth.js session cookies are used only for administrator authentication. They do not identify website visitors or participate in click counting. The click request omits credentials, accepts only same-origin requests, filters untrusted synthetic clicks in the browser, and uses the global Redis rate cap as non-invasive abuse protection. No IP-based rate limits or per-visitor records are used.
 
-## Remove the old GA4 setting
+## Remove the old public GA4 setting
 
-After deploying and verifying this replacement, manually remove `NEXT_PUBLIC_GA_MEASUREMENT_ID` from the Vercel project's Environment Variables, then redeploy. The application no longer reads that variable. Remove the same variable from any local `.env` file.
+The website no longer reads `NEXT_PUBLIC_GA_MEASUREMENT_ID`; remove that legacy variable from Vercel and local env files if present. This does not replace the server-only `GA4_MEASUREMENT_ID` and `GA4_API_SECRET` used by the Windows endpoint.
 
 ## Operational notes
 
 - Public pages, navigation, and downloads do not depend on Redis or Auth.js configuration. If Redis is unavailable, a click still navigates to Google Play; the anonymous increment may be lost. The admin dashboard fails closed when auth is not configured and shows unavailable counts if a provider cannot be reached.
 - GitHub's release-asset `download_count` is cached for 15 minutes and summed for `.exe` assets on published application releases. It can include requests from any source and cannot verify completed transfers or installations.
-- Vercel, Upstash, and GitHub may process or retain technical request metadata under their own operational policies and settings. This project does not copy that metadata into the metrics store.
+- Vercel, Upstash, GitHub, and Google may process or retain technical request metadata under their own operational policies and settings. The website metrics store does not copy request metadata; the Windows installation ID is sent to GA4 but is not stored in Redis.
 - The dashboard is not considered production-ready/private until the external OAuth and Redis setup is complete and the administrator, unauthorized-account, direct-API, and secret-exposure checks pass on the deployed HTTPS site.

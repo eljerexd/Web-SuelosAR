@@ -8,6 +8,8 @@ const windowsInstallerSnapshotsMetricKey = "suelosar:aggregate:github-reported-w
 const androidClickRateLimitKey = "suelosar:ratelimit:android-play-clicks:v1";
 const rateLimitWindowSeconds = 60;
 const maxClicksPerWindow = 120;
+const windowsAnalyticsRateLimitKey = "suelosar:ratelimit:windows-analytics:v1";
+const maxWindowsAnalyticsRequestsPerWindow = 300;
 
 const incrementAndroidClickScript = `
 local requests = redis.call("INCR", KEYS[1])
@@ -16,6 +18,12 @@ if requests > tonumber(ARGV[2]) then return 0 end
 local total = redis.call("INCR", KEYS[2])
 redis.call("HINCRBY", KEYS[3], ARGV[3], 1)
 return total
+`;
+
+const limitWindowsAnalyticsScript = `
+local requests = redis.call("INCR", KEYS[1])
+if requests == 1 then redis.call("EXPIRE", KEYS[1], ARGV[1]) end
+return requests > tonumber(ARGV[2]) and 0 or 1
 `;
 
 function argentinaDateKey(date = new Date()) {
@@ -64,6 +72,19 @@ export async function incrementAndroidPlayClick() {
   );
 
   return result === 0 ? "rate_limited" as const : "counted" as const;
+}
+
+export async function allowWindowsAnalyticsRequest() {
+  const redis = getRedis();
+  if (!redis) return "unavailable" as const;
+
+  const allowed = await redis.eval<[number, number], number>(
+    limitWindowsAnalyticsScript,
+    [windowsAnalyticsRateLimitKey],
+    [rateLimitWindowSeconds, maxWindowsAnalyticsRequestsPerWindow],
+  );
+
+  return allowed === 1 ? "allowed" as const : "rate_limited" as const;
 }
 
 export async function getAndroidPlayClickCount() {

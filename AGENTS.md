@@ -105,7 +105,7 @@ Otros endpoints de descubrimiento son `app/sitemap.ts`, `app/robots.ts`, `app/ma
 - `auth.ts` crea una sola instancia Auth.js con provider GitHub explícito (`AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`), `AUTH_SECRET` y sesiones JWT; `app/api/auth/[...nextauth]/route.ts` exporta sus handlers.
 - `lib/admin-authorization.mjs` valida ID numérico inmutable de administrador; `lib/admin-session.ts` valida sesión server-side. La página y endpoint `/api/admin/metrics` comprueban autorización antes de entregar datos. La ruta privada añade `noindex`, que no es control de acceso.
 - Redis se inicializa solo en servidor en `lib/metrics.ts`, con `KV_REST_API_URL` y `KV_REST_API_TOKEN`. No usar `KV_REST_API_READ_ONLY_TOKEN` para incrementar. No añadir variables `NEXT_PUBLIC_` ni pasar credenciales al cliente.
-- Se almacenan contadores agregados de clics Play y snapshots agregados del total de GitHub. No crear ID por visitante, huella, IP, user-agent ni evento de navegación.
+- Para la web, se almacenan solo contadores agregados de clics Play y snapshots agregados del total de GitHub; no crear IDs, huellas, IPs, user-agents ni eventos de navegación por visitante. Excepción solicitada para la app Windows: el cliente conserva un ID aleatorio seudónimo por instalación y envía solo eventos `windows_first_open`/`app_open` a GA4; el endpoint no guarda ese ID en Redis. No derivarlo del equipo ni reutilizar el UUID de sincronización.
 - `app/api/cron/snapshot-installer-downloads/route.ts` comprueba autorización cron antes de capturar datos; `vercel.json` declara periodicidad. Dashboard/charts en `app/admin/metricas/`.
 - Las instrucciones externas de configuración y limitaciones están en `docs/metrics-setup.md`; actualizar ese documento si cambian OAuth, Redis o el cron.
 
