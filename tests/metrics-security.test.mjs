@@ -91,11 +91,30 @@ test("Auth.js explicitly uses AUTH_SECRET and the route exports that same config
   assert.match(adminSession, /if \(!process\.env\.AUTH_SECRET[\s\S]*?return false/);
 });
 
-test("public layout has no analytics consent UI or general analytics providers", async () => {
+test("public layout mounts only Vercel Web Analytics, with no consent UI or other analytics providers", async () => {
   const layout = await read("../app/layout.tsx");
   const packageJson = await read("../package.json");
   assert.doesNotMatch(layout, /AnalyticsConsentBanner|AnalyticsSuite|GoogleAnalytics|SpeedInsights/);
-  assert.doesNotMatch(packageJson, /@vercel\/analytics|@vercel\/speed-insights/);
+  assert.match(layout, /import \{ Analytics \} from "@vercel\/analytics\/next"/);
+  assert.match(layout, /<body>[\s\S]*<Analytics \/>[\s\S]*<\/body>/);
+  assert.match(packageJson, /"@vercel\/analytics": "\^2\.0\.1"/);
+  assert.doesNotMatch(packageJson, /@vercel\/speed-insights/);
+});
+
+test("Next.js sends baseline security headers without overriding platform HSTS or enforcing an unreviewed CSP", async () => {
+  const config = await read("../next.config.ts");
+  const layout = await read("../app/layout.tsx");
+  const documentation = await read("../docs/security-hardening.md");
+
+  assert.match(config, /source:\s*"\/:path\*"/);
+  assert.match(config, /X-Content-Type-Options",\s*value:\s*"nosniff"/);
+  assert.match(config, /X-Frame-Options",\s*value:\s*"DENY"/);
+  const referrerPolicy = "strict-origin-when-cross-origin";
+  assert.match(config, new RegExp(`Referrer-Policy\\",\\s*value:\\s*\\"${referrerPolicy}\\"`));
+  assert.match(layout, new RegExp(`referrer:\\s*\\"${referrerPolicy}\\"`));
+  assert.match(config, /Permissions-Policy",\s*value:/);
+  assert.doesNotMatch(config, /Strict-Transport-Security|Content-Security-Policy/);
+  assert.match(documentation, /Content-Security-Policy-Report-Only/);
 });
 
 test("download charts use aggregate daily buckets and the Windows snapshot cron is server-authenticated", async () => {
