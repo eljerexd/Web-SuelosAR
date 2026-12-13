@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { I18nProvider } from "@/components/i18n/i18n-provider";
 import { SkipLink } from "@/components/i18n/skip-link";
 import { Footer } from "@/components/layout/footer";
@@ -93,6 +94,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
           </ThemeProvider>
         </I18nProvider>
+        <Analytics />
       </body>
     </html>
   );

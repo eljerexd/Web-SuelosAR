@@ -91,12 +91,14 @@ test("Auth.js explicitly uses AUTH_SECRET and the route exports that same config
   assert.match(adminSession, /if \(!process\.env\.AUTH_SECRET[\s\S]*?return false/);
 });
 
-test("public layout has no analytics consent UI or general analytics providers", async () => {
+test("public layout mounts only Vercel Web Analytics, with no consent UI or other analytics providers", async () => {
   const layout = await read("../app/layout.tsx");
   const packageJson = await read("../package.json");
   assert.doesNotMatch(layout, /AnalyticsConsentBanner|AnalyticsSuite|GoogleAnalytics|SpeedInsights/);
-  assert.doesNotMatch(layout, /@vercel\/analytics|<Analytics\s*\/>/);
-  assert.doesNotMatch(packageJson, /@vercel\/analytics|@vercel\/speed-insights/);
+  assert.match(layout, /import \{ Analytics \} from "@vercel\/analytics\/next"/);
+  assert.match(layout, /<body>[\s\S]*<Analytics \/>[\s\S]*<\/body>/);
+  assert.match(packageJson, /"@vercel\/analytics": "\^2\.0\.1"/);
+  assert.doesNotMatch(packageJson, /@vercel\/speed-insights/);
 });
 
 test("Next.js sends baseline security headers without overriding platform HSTS or enforcing an unreviewed CSP", async () => {
