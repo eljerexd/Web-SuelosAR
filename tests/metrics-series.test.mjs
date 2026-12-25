@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { buildRange, getAndroidDailyCounts, getWindowsDailyDeltas } from "../lib/metrics-series.mjs";
+import { buildRange, getDailyCounts, getSubsetCounts, getWindowsDailyDeltas } from "../lib/metrics-series.mjs";
 
 test("Windows midnight snapshots are attributed to the day that ended, across year boundaries", () => {
   const series = getWindowsDailyDeltas({ "2026-12-31": 100, "2027-01-01": 107 }, "2027-01-01", 109);
@@ -18,11 +18,27 @@ test("missed Windows snapshots stay unknown and the accumulated difference is fl
 });
 
 test("Android distinguishes unmeasured days from real zeros and compares only complete periods", () => {
-  const series = getAndroidDailyCounts({ "2026-12-19": 3, "2026-12-21": 2 }, "2026-12-21");
+  const series = getDailyCounts({ "2026-12-19": 3, "2026-12-21": 2 }, "2026-12-21");
   const week = buildRange("week", series, "2026-12-21");
   assert.deepEqual(week.points.map(({ value }) => value), [null, null, null, null, 3, 0, 2]);
   assert.equal(week.previousTotal, null);
 
-  const full = getAndroidDailyCounts({ "2026-12-01": 1, "2026-12-10": 4 }, "2026-12-21");
+  const full = getDailyCounts({ "2026-12-01": 1, "2026-12-10": 4 }, "2026-12-21");
   assert.equal(buildRange("week", full, "2026-12-21").previousTotal, 4);
+});
+
+test("daily active installations are averaged over finished days, never added up", () => {
+  const series = getDailyCounts({ "2026-12-18": 4, "2026-12-20": 5, "2026-12-21": 1 }, "2026-12-21");
+  const week = buildRange("week", series, "2026-12-21", "average");
+  assert.equal(week.total, 3);
+  assert.deepEqual(week.points.slice(-4).map(({ value }) => value), [4, 0, 5, 1]);
+  assert.equal(buildRange("months", series, "2026-12-21", "average").points.at(-1).value, 3);
+  assert.equal(buildRange("week", getDailyCounts({ "2026-12-21": 2 }, "2026-12-21"), "2026-12-21", "average").total, 2);
+});
+
+test("new installations share the measured days of active ones", () => {
+  const active = getDailyCounts({ "2026-12-19": 4, "2026-12-21": 2 }, "2026-12-21");
+  const added = getSubsetCounts(active, { "2026-12-21": 1 });
+  assert.deepEqual(Object.values(added).map(({ value }) => value), [0, 0, 1]);
+  assert.equal(buildRange("week", added, "2026-12-21").total, 1);
 });

@@ -8,6 +8,8 @@ const windowsInstallerSnapshotsMetricKey = "suelosar:aggregate:github-reported-w
 const androidClickRateLimitKey = "suelosar:ratelimit:android-play-clicks:v1";
 const rateLimitWindowSeconds = 60;
 const maxClicksPerWindow = 120;
+const windowsActiveDailyMetricKey = "suelosar:aggregate:windows-active-installations:daily:v1";
+const windowsNewDailyMetricKey = "suelosar:aggregate:windows-new-installations:daily:v1";
 const windowsAnalyticsRateLimitKey = "suelosar:ratelimit:windows-analytics:v1";
 const maxWindowsAnalyticsRequestsPerWindow = 300;
 
@@ -35,6 +37,11 @@ export function argentinaDateKey(date = new Date()) {
   }).formatToParts(date);
   const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
   return `${values.year}-${values.month}-${values.day}`;
+}
+
+/** The desktop app reports one opening per UTC date, so its daily counts must use UTC days. */
+export function utcDateKey(date = new Date()) {
+  return date.toISOString().slice(0, 10);
 }
 
 function parseDailyHash(value: Record<string, string> | null): Record<string, number> {
@@ -85,6 +92,29 @@ export async function allowWindowsAnalyticsRequest() {
   );
 
   return allowed === 1 ? "allowed" as const : "rate_limited" as const;
+}
+
+/** Adds to daily aggregates only; the installation ID is never passed here or stored. */
+export async function recordWindowsOpening({ active, isNew }: { active: boolean; isNew: boolean }) {
+  const redis = getRedis();
+  if (!redis) return;
+  const day = utcDateKey();
+  await Promise.all([
+    active && redis.hincrby(windowsActiveDailyMetricKey, day, 1),
+    isNew && redis.hincrby(windowsNewDailyMetricKey, day, 1),
+  ]);
+}
+
+export async function getWindowsNewInstallationHistory(): Promise<Record<string, number>> {
+  const redis = getRedis();
+  if (!redis) return {};
+  return parseDailyHash(await redis.hgetall<Record<string, string>>(windowsNewDailyMetricKey));
+}
+
+export async function getWindowsActiveInstallationHistory(): Promise<Record<string, number>> {
+  const redis = getRedis();
+  if (!redis) return {};
+  return parseDailyHash(await redis.hgetall<Record<string, string>>(windowsActiveDailyMetricKey));
 }
 
 export async function getAndroidPlayClickCount() {

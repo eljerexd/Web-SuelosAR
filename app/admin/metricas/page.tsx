@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { signOut } from "@/auth";
 import { getGitHubReportedWindowsInstallerSummary } from "@/lib/downloads";
 import { hasAdminSession } from "@/lib/admin-session";
-import { argentinaDateKey, getAndroidPlayClickCount, getAndroidPlayClickHistory, getWindowsInstallerDownloadSnapshots } from "@/lib/metrics";
+import { argentinaDateKey, getAndroidPlayClickCount, getAndroidPlayClickHistory, getWindowsActiveInstallationHistory, getWindowsInstallerDownloadSnapshots, getWindowsNewInstallationHistory, utcDateKey } from "@/lib/metrics";
 
 import { MetricsCharts } from "./metrics-charts";
 import { MetricsSummary } from "./metrics-summary";
@@ -18,14 +18,17 @@ export const metadata: Metadata = {
 export default async function PrivateMetricsPage() {
   if (!await hasAdminSession()) notFound();
 
-  const [androidClicks, windowsInstallerSummary, androidByDay, windowsSnapshots] = await Promise.all([
+  const [androidClicks, windowsInstallerSummary, androidByDay, windowsSnapshots, windowsActiveByDay, windowsNewByDay] = await Promise.all([
     getAndroidPlayClickCount().catch(() => null),
     getGitHubReportedWindowsInstallerSummary(),
     getAndroidPlayClickHistory().catch(() => null),
     getWindowsInstallerDownloadSnapshots().catch(() => null),
+    getWindowsActiveInstallationHistory().catch(() => null),
+    getWindowsNewInstallationHistory().catch(() => null),
   ]);
 
   const today = argentinaDateKey();
+  const utcToday = utcDateKey();
   const lastSnapshot = windowsSnapshots ? Object.keys(windowsSnapshots).sort().at(-1) ?? null : null;
 
   return (
@@ -48,16 +51,22 @@ export default async function PrivateMetricsPage() {
         androidToday={androidByDay ? androidByDay[today] ?? 0 : null}
         windows={windowsInstallerSummary}
         lastSnapshot={lastSnapshot}
+        windowsActiveByDay={windowsActiveByDay}
+        windowsNewByDay={windowsNewByDay}
         today={today}
+        utcToday={utcToday}
       />
       <MetricsCharts
         androidByDay={androidByDay}
         windowsSnapshots={windowsSnapshots}
         windowsTotal={windowsInstallerSummary?.totalDownloads ?? null}
+        windowsActiveByDay={windowsActiveByDay}
+        windowsNewByDay={windowsNewByDay}
         today={today}
+        utcToday={utcToday}
       />
 
-      <p className="mt-6 max-w-3xl text-xs leading-5 text-[var(--on-surface-variant)]">Solo se guardan totales agregados, con fecha de Argentina. Cada historial empieza cuando se activó su medición. GitHub no confirma descargas completas ni instalaciones.</p>
+      <p className="mt-6 max-w-3xl text-xs leading-5 text-[var(--on-surface-variant)]">Solo se guardan totales agregados, con fecha de Argentina, salvo las instalaciones activas, que usan el día UTC (cambia a las 21:00). Cada historial empieza cuando se activó su medición. GitHub no confirma descargas completas ni instalaciones.</p>
     </main>
   );
 }

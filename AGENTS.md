@@ -45,6 +45,7 @@ Esta guía describe la implementación que existe en este repositorio. Antes de 
 | `/api/auth/[...nextauth]` | `app/api/auth/[...nextauth]/route.ts`, `auth.ts` | OAuth GitHub / Auth.js. |
 | `/api/admin/metrics` | `app/api/admin/metrics/route.ts` | Lectura autenticada de métricas. |
 | `/api/metrics/android-play-click` | `app/api/metrics/android-play-click/route.ts` | Incremento público anónimo, same-origin y limitado globalmente. |
+| `/api/metrics/windows-active` | `app/api/metrics/windows-active/route.ts` | Recibe aperturas de la app Windows, las reenvía a GA4 y suma contadores diarios agregados de activas y nuevas (día UTC). |
 | `/api/cron/snapshot-installer-downloads` | `app/api/cron/snapshot-installer-downloads/route.ts` | Captura programada de contador agregado de GitHub. |
 
 Otros endpoints de descubrimiento son `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts`, `app/opengraph-image.tsx`, `app/icon.png` y `app/apple-icon.png`.
@@ -105,7 +106,7 @@ Otros endpoints de descubrimiento son `app/sitemap.ts`, `app/robots.ts`, `app/ma
 - `auth.ts` crea una sola instancia Auth.js con provider GitHub explícito (`AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`), `AUTH_SECRET` y sesiones JWT; `app/api/auth/[...nextauth]/route.ts` exporta sus handlers.
 - `lib/admin-authorization.mjs` valida ID numérico inmutable de administrador; `lib/admin-session.ts` valida sesión server-side. La página y endpoint `/api/admin/metrics` comprueban autorización antes de entregar datos. La ruta privada añade `noindex`, que no es control de acceso.
 - Redis se inicializa solo en servidor en `lib/metrics.ts`, con `KV_REST_API_URL` y `KV_REST_API_TOKEN`. No usar `KV_REST_API_READ_ONLY_TOKEN` para incrementar. No añadir variables `NEXT_PUBLIC_` ni pasar credenciales al cliente.
-- Para la web, se almacenan solo contadores agregados de clics Play y snapshots agregados del total de GitHub; no crear IDs, huellas, IPs, user-agents ni eventos de navegación por visitante. Excepción solicitada para la app Windows: el cliente conserva un ID aleatorio seudónimo por instalación y envía solo eventos `windows_first_open`/`app_open` a GA4; el endpoint no guarda ese ID en Redis. No derivarlo del equipo ni reutilizar el UUID de sincronización.
+- Para la web, se almacenan solo contadores agregados de clics Play y snapshots agregados del total de GitHub; no crear IDs, huellas, IPs, user-agents ni eventos de navegación por visitante. Excepción solicitada para la app Windows: el cliente conserva un ID aleatorio seudónimo por instalación y envía solo eventos `windows_first_open`/`app_open` a GA4; el endpoint no guarda ese ID en Redis; solo suma contadores diarios agregados de `app_open` y `windows_first_open`, por día UTC. No derivarlo del equipo ni reutilizar el UUID de sincronización.
 - `app/api/cron/snapshot-installer-downloads/route.ts` comprueba autorización cron antes de capturar datos; `vercel.json` declara periodicidad. Dashboard/charts en `app/admin/metricas/`.
 - Las instrucciones externas de configuración y limitaciones están en `docs/metrics-setup.md`; actualizar ese documento si cambian OAuth, Redis o el cron.
 

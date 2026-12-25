@@ -2,18 +2,22 @@
 
 import { useState, type KeyboardEvent } from "react";
 
-import { buildRange, getAndroidDailyCounts, getWindowsDailyDeltas, type DailySeries, type MetricsRange } from "@/lib/metrics-series.mjs";
+import { buildRange, getDailyCounts, getSubsetCounts, getWindowsDailyDeltas, type DailySeries, type MetricsRange } from "@/lib/metrics-series.mjs";
 
 interface MetricsChartsProps {
   /** Null when the storage could not be read. */
   androidByDay: Record<string, number> | null;
   windowsSnapshots: Record<string, number> | null;
   windowsTotal: number | null;
+  windowsActiveByDay: Record<string, number> | null;
+  windowsNewByDay: Record<string, number> | null;
   /** Buenos Aires calendar day, computed on the server so both renders agree. */
   today: string;
+  /** The desktop app reports once per UTC date, so its series uses UTC days. */
+  utcToday: string;
 }
 
-const numberFormat = new Intl.NumberFormat("es-AR");
+const numberFormat = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 1 });
 const missingPattern = "repeating-linear-gradient(135deg, var(--outline-variant) 0 1px, transparent 1px 6px)";
 
 const ranges: { id: MetricsRange; label: string; previous: string }[] = [
@@ -31,24 +35,35 @@ function getScale(maxValue: number) {
   return { max: Math.max(step, Math.ceil(maxValue / step) * step), step };
 }
 
-function BarChart({ title, description, unit, series, range, today }: {
+function BarChart({ title, description, unit, singular, color, series, range, today, aggregate = "sum", newByDay = null }: {
   title: string;
   description: string;
   unit: string;
+  singular: string;
+  color: string;
   series: DailySeries | null;
   range: MetricsRange;
   today: string;
+  /** "average" is for daily uniques, which cannot be added across days. */
+  aggregate?: "sum" | "average";
+  /** New installations, drawn as the part of each bar they represent. */
+  newByDay?: Record<string, number> | null;
 }) {
   const [active, setActive] = useState<number | null>(null);
-  const { points, previousTotal } = buildRange(range, series ?? {}, today);
+  const { points, total, previousTotal } = buildRange(range, series ?? {}, today, aggregate);
+  const newSeries = newByDay && getSubsetCounts(series ?? {}, newByDay);
+  const newBars = newSeries && buildRange(range, newSeries, today, aggregate).points;
+  const newTotals = newSeries && buildRange(range, newSeries, today);
+  const describeNew = (value: number) => `${numberFormat.format(value)} ${value === 1 ? "nueva" : "nuevas"}`;
   const measured = points.filter(({ value }) => value !== null);
-  const total = measured.reduce((sum, { value }) => sum + (value ?? 0), 0);
   const { max, step } = getScale(Math.max(0, ...measured.map(({ value }) => value ?? 0)));
   const ticks = Array.from({ length: Math.round(max / step) + 1 }, (_, index) => index * step);
   const labelEvery = points.length > 12 ? 5 : 1;
   const difference = previousTotal === null ? null : total - previousTotal;
   const activePoint = active === null ? null : points[active];
-  const unitFor = (value: number) => value === 1 ? unit.slice(0, -1) : unit;
+  const unitFor = (value: number) => value === 1 ? singular : unit;
+  const perDay = aggregate === "average" ? " por día" : "";
+  const grouped = range === "months" || range === "years";
   const describe = (value: number | null) => value === null ? "Sin datos" : `${numberFormat.format(value)} ${unitFor(value)}`;
 
   function handleKeyDown(event: KeyboardEvent) {
@@ -61,7 +76,10 @@ function BarChart({ title, description, unit, series, range, today }: {
 
   return (
     <section className="min-w-0 rounded-3xl border border-[var(--outline-variant)] bg-[var(--surface-container)] p-5 sm:p-7">
-      <h3 className="text-base font-semibold text-[var(--on-surface)]">{title}</h3>
+      <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--on-surface)]">
+        <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} aria-hidden="true" />
+        {title}
+      </h3>
       <p className="mt-1 text-xs leading-5 text-[var(--on-surface-variant)]">{description}</p>
 
       {measured.length === 0 ? (
@@ -70,10 +88,17 @@ function BarChart({ title, description, unit, series, range, today }: {
         </p>
       ) : (
         <>
+          {newTotals && (
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--on-surface-variant)]">
+              <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm" style={{ backgroundColor: color }} aria-hidden="true" />Ya instaladas</li>
+              <li className="flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-[var(--metric-new)]" aria-hidden="true" />Nuevas</li>
+            </ul>
+          )}
           <div className="mt-5 flex min-h-11 flex-wrap items-baseline gap-x-3 gap-y-1">
             <p className="text-3xl font-semibold tracking-tight text-[var(--on-surface)]">
-              {numberFormat.format(total)} <span className="text-sm font-medium tracking-normal text-[var(--on-surface-variant)]">{unitFor(total)}</span>
+              {numberFormat.format(total)} <span className="text-sm font-medium tracking-normal text-[var(--on-surface-variant)]">{unitFor(total)}{perDay}</span>
             </p>
+            {newTotals && <p className="text-xs text-[var(--on-surface-variant)]"><span className="font-semibold text-[var(--on-surface)]">{describeNew(newTotals.total)}</span> en el período</p>}
             {difference !== null && (
               <p className="text-xs text-[var(--on-surface-variant)]">
                 <span className="font-semibold text-[var(--on-surface)]">{difference > 0 ? "▲ +" : difference < 0 ? "▼ −" : "= "}{numberFormat.format(Math.abs(difference))}</span>
@@ -93,7 +118,7 @@ function BarChart({ title, description, unit, series, range, today }: {
               className="relative h-44 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
               role="group"
               tabIndex={0}
-              aria-label={`${title}: ${describe(total)} en el período. Usá las flechas izquierda y derecha para recorrer las barras.`}
+              aria-label={`${title}: ${describe(total)}${perDay} en el período. Usá las flechas izquierda y derecha para recorrer las barras.`}
               onKeyDown={handleKeyDown}
               onBlur={() => setActive(null)}
               onPointerLeave={() => setActive(null)}
@@ -108,9 +133,13 @@ function BarChart({ title, description, unit, series, range, today }: {
                       <div className="h-full w-full opacity-60" style={{ backgroundImage: missingPattern }} />
                     ) : (
                       <div
-                        className={`w-[72%] max-w-6 rounded-t bg-[var(--primary)] transition-opacity motion-reduce:transition-none ${active === null || active === index ? "" : "opacity-45"}`}
-                        style={{ height: `${value === 0 ? 0 : Math.max(2, (value / max) * 100)}%` }}
-                      />
+                        className={`flex w-[72%] max-w-6 flex-col justify-end overflow-hidden rounded-t transition-opacity motion-reduce:transition-none ${active === null || active === index ? "" : "opacity-45"}`}
+                        style={{ backgroundColor: color, height: `${value === 0 ? 0 : Math.max(2, (value / max) * 100)}%` }}
+                      >
+                        {newBars && value > 0 && (newBars[index].value ?? 0) > 0 && (
+                          <div className="border-t-2 border-[var(--surface-container)] bg-[var(--metric-new)]" style={{ height: `${Math.min(100, (newBars[index].value! / value) * 100)}%` }} />
+                        )}
+                      </div>
                     )}
                   </div>
                 ))}
@@ -121,7 +150,8 @@ function BarChart({ title, description, unit, series, range, today }: {
                     className="pointer-events-none absolute bottom-full z-10 mb-1 w-max max-w-48 rounded-xl bg-[var(--inverse-surface)] px-3 py-2 text-xs text-[var(--inverse-on-surface)] shadow-[var(--shadow-soft)]"
                     style={{ left: `${((active! + 0.5) / points.length) * 100}%`, transform: `translateX(-${((active! + 0.5) / points.length) * 100}%)` }}
                   >
-                    <span className="block font-semibold">{describe(activePoint.value)}</span>
+                    <span className="block font-semibold">{describe(activePoint.value)}{activePoint.value !== null && grouped ? perDay : ""}</span>
+                    {newTotals && activePoint.value !== null && <span className="block font-semibold">{describeNew(newTotals.points[active!].value ?? 0)}{grouped ? " en total" : ""}</span>}
                     <span className="block">{activePoint.name}{activePoint.key === today ? " (hoy, hasta ahora)" : ""}</span>
                     {activePoint.note && <span className="block">{activePoint.note}</span>}
                   </div>
@@ -149,12 +179,13 @@ function BarChart({ title, description, unit, series, range, today }: {
               <summary className="w-fit cursor-pointer rounded py-1 font-medium text-[var(--on-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]">Ver tabla</summary>
               <div className="mt-2 max-h-64 overflow-y-auto">
                 <table className="w-full text-left tabular-nums">
-                  <thead><tr><th scope="col" className="py-1 font-medium">Período</th><th scope="col" className="py-1 text-right font-medium">Valor</th></tr></thead>
+                  <thead><tr><th scope="col" className="py-1 font-medium">Período</th><th scope="col" className="py-1 text-right font-medium">{grouped && perDay ? "Promedio diario" : "Valor"}</th>{newTotals && <th scope="col" className="py-1 text-right font-medium">Nuevas</th>}</tr></thead>
                   <tbody>
-                    {[...points].reverse().map(({ key, name, value, note }) => (
+                    {points.map((point, index) => ({ ...point, added: newTotals?.points[index].value })).reverse().map(({ key, name, value, note, added }) => (
                       <tr key={key} className="border-t border-[var(--outline-variant)]/55">
                         <th scope="row" className="py-1.5 font-normal">{name}{note ? ` · ${note}` : ""}</th>
                         <td className="py-1.5 text-right text-[var(--on-surface)]">{value === null ? "Sin datos" : numberFormat.format(value)}</td>
+                        {newTotals && <td className="py-1.5 text-right text-[var(--on-surface)]">{added == null ? "–" : numberFormat.format(added)}</td>}
                       </tr>
                     ))}
                   </tbody>
@@ -168,7 +199,7 @@ function BarChart({ title, description, unit, series, range, today }: {
   );
 }
 
-export function MetricsCharts({ androidByDay, windowsSnapshots, windowsTotal, today }: MetricsChartsProps) {
+export function MetricsCharts({ androidByDay, windowsSnapshots, windowsTotal, windowsActiveByDay, windowsNewByDay, today, utcToday }: MetricsChartsProps) {
   const [range, setRange] = useState<MetricsRange>("week");
 
   return (
@@ -189,13 +220,15 @@ export function MetricsCharts({ androidByDay, windowsSnapshots, windowsTotal, to
           ))}
         </div>
       </div>
-      <div className="mt-5 grid items-start gap-4 lg:grid-cols-2">
+      <div className="mt-5 grid items-start gap-4 lg:grid-cols-3">
         <BarChart
           key={`android-${range}`}
           title="Android · Google Play"
           description="Clics en los botones que abren Google Play. No son instalaciones."
           unit="clics"
-          series={androidByDay && getAndroidDailyCounts(androidByDay, today)}
+          singular="clic"
+          color="var(--metric-play)"
+          series={androidByDay && getDailyCounts(androidByDay, today)}
           range={range}
           today={today}
         />
@@ -204,9 +237,24 @@ export function MetricsCharts({ androidByDay, windowsSnapshots, windowsTotal, to
           title="Windows · Instalador"
           description="Aumento diario del contador de GitHub, desde cualquier origen."
           unit="descargas"
+          singular="descarga"
+          color="var(--metric-downloads)"
           series={windowsSnapshots && getWindowsDailyDeltas(windowsSnapshots, today, windowsTotal)}
           range={range}
           today={today}
+        />
+        <BarChart
+          key={`windows-active-${range}`}
+          title="Windows · Uso de la app"
+          description="Instalaciones que usaron la app cada día. Es una estimación."
+          unit="instalaciones"
+          singular="instalación"
+          color="var(--metric-active)"
+          series={windowsActiveByDay && getDailyCounts(windowsActiveByDay, utcToday)}
+          range={range}
+          today={utcToday}
+          aggregate="average"
+          newByDay={windowsNewByDay}
         />
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { allowWindowsAnalyticsRequest, hasMetricsRedisConfiguration } from "@/lib/metrics";
+import { allowWindowsAnalyticsRequest, hasMetricsRedisConfiguration, recordWindowsOpening } from "@/lib/metrics";
 import { parseWindowsAnalyticsPayload } from "@/lib/windows-analytics.mjs";
 
 export const runtime = "nodejs";
@@ -79,7 +79,13 @@ export async function POST(request: Request) {
       clearTimeout(timeout);
     }
 
-    return upstream.ok ? new Response(null, { status: 204, headers: responseHeaders }) : unavailable();
+    if (!upstream.ok) return unavailable();
+    // GA4 already accepted the events: failing here would make the app resend them.
+    await recordWindowsOpening({
+      active: payload.events.includes("app_open"),
+      isNew: payload.events.includes("windows_first_open"),
+    }).catch(() => undefined);
+    return new Response(null, { status: 204, headers: responseHeaders });
   } catch {
     return unavailable();
   }

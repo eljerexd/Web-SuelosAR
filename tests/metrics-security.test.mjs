@@ -135,3 +135,12 @@ test("download charts use aggregate daily buckets and the Windows snapshot cron 
   assert.match(chart, /label: "Años"/);
   assert.match(chart, /getWindowsDailyDeltas/);
 });
+
+test("Windows active and new installations are counted without the installation ID, after GA4 accepts the event", async () => {
+  const metrics = await read("../lib/metrics.ts");
+  const route = await read("../app/api/metrics/windows-active/route.ts");
+  assert.match(metrics, /recordWindowsOpening\(\{ active, isNew \}/);
+  assert.doesNotMatch(metrics, /client.?id/i);
+  assert.match(route, /recordWindowsOpening\(\{[\s\S]*?\}\)\.catch/);
+  assert.ok(route.indexOf("if (!upstream.ok) return unavailable()") < route.indexOf("await recordWindowsOpening("));
+});
