@@ -23,7 +23,7 @@ export function Hero({ androidReleaseLabel, windowsReleaseLabel }: HeroProps) {
   const { dictionary } = useI18n();
 
   return (
-    <section className="relative isolate overflow-hidden px-5 pb-20 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:min-h-[calc(100svh-5rem)] lg:py-16" aria-labelledby="hero-title">
+    <section className="relative isolate overflow-hidden px-5 pb-20 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:min-h-[calc(100svh-5rem)] lg:py-12" aria-labelledby="hero-title">
       <div className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(circle_at_78%_38%,var(--hero-glow)_0%,transparent_39%),radial-gradient(circle_at_14%_16%,var(--primary-container)_0%,transparent_30%)] opacity-80 dark:opacity-45" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-28 top-[8%] -z-10 h-[28rem] w-[28rem] rounded-[44%_56%_62%_38%] bg-[var(--primary-container)] opacity-30 blur-[110px] dark:opacity-15" aria-hidden="true" />
       <div className="pointer-events-none absolute -left-36 bottom-[-20%] -z-10 h-[25rem] w-[32rem] rounded-[58%_42%_38%_62%] bg-[var(--primary)] opacity-[0.08] blur-[120px]" aria-hidden="true" />
@@ -37,14 +37,14 @@ export function Hero({ androidReleaseLabel, windowsReleaseLabel }: HeroProps) {
             {dictionary.hero.label}
           </motion.p>
 
-          <motion.h1 id="hero-title" variants={textItem} transition={{ duration: reducedMotion ? 0 : 0.68, ease: easing }} className="mt-9 text-[2.8rem] font-bold leading-[1.02] tracking-[-0.058em] text-[var(--on-surface)] sm:text-6xl lg:text-[4rem] xl:text-[4.55rem]">
-            <span className="block">{dictionary.hero.titleLineOne}</span>
-            <span className="mt-1 block text-[var(--on-surface-variant)]">{dictionary.hero.titleLineTwo}</span>
+          <motion.h1 id="hero-title" variants={textItem} transition={{ duration: reducedMotion ? 0 : 0.68, ease: easing }} className="mt-9 lg:mt-6 text-[2.8rem] font-bold leading-[1.02] tracking-[-0.058em] text-[var(--on-surface)] sm:text-6xl lg:text-[clamp(2.5rem,5.7svh,3.25rem)] lg:leading-[1.05]">
+            <span className="block lg:text-balance">{dictionary.hero.titleLineOne}</span>
+            <span className="mt-1 block text-[var(--on-surface-variant)] lg:text-balance">{dictionary.hero.titleLineTwo}</span>
           </motion.h1>
 
-          <motion.p variants={textItem} transition={{ duration: reducedMotion ? 0 : 0.62, ease: easing }} className="mx-auto mt-9 max-w-lg text-base leading-7 text-[var(--on-surface-variant)] sm:text-lg sm:leading-8 lg:mx-0">{dictionary.hero.description}</motion.p>
+          <motion.p variants={textItem} transition={{ duration: reducedMotion ? 0 : 0.62, ease: easing }} className="mx-auto mt-9 lg:mt-6 max-w-lg text-base leading-7 text-[var(--on-surface-variant)] sm:text-lg sm:leading-8 lg:mx-0">{dictionary.hero.description}</motion.p>
 
-          <motion.div variants={textItem} transition={{ duration: reducedMotion ? 0 : 0.6, ease: easing }} className="mt-11 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <motion.div variants={textItem} transition={{ duration: reducedMotion ? 0 : 0.6, ease: easing }} className="mt-11 lg:mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <motion.a href={ANDROID_DOWNLOAD_URL} onClick={(event) => recordAndroidPlayButtonClick(event.isTrusted)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--primary)] py-3 pl-4 pr-6 text-sm font-semibold text-[var(--on-primary)] shadow-[0_8px_22px_rgb(47_104_66/0.13)] transition-[box-shadow,filter] duration-300 hover:brightness-105 hover:shadow-[0_12px_28px_rgb(47_104_66/0.18)]" whileHover={reducedMotion ? undefined : { y: -2, transition: { duration: 0.28, ease: easing } }} whileTap={reducedMotion ? undefined : { scale: 0.99 }}>
               <span className="grid size-6 shrink-0 -translate-x-[10px] -translate-y-[2px] place-items-center" aria-hidden="true">
                 <GooglePlayIcon size={30} />

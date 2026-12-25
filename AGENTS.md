@@ -18,8 +18,8 @@ Esta guía describe la implementación que existe en este repositorio. Antes de 
 - El contenido público presenta la app, sus plataformas, provincias y páginas explicativas de cartografía.
 - Los datos cartográficos pertenecen a sus organizaciones de origen. SuelosAR es un proyecto independiente y no está afiliado institucionalmente al INTA.
 - La app cubre Buenos Aires, Santa Fe, Córdoba y San Luis, y las cuatro tienen página provincial.
-- La hoja de ruta de la home presenta Córdoba como disponible en la app y Entre Ríos como próximo objetivo. Esto no promete una fecha ni significa que haya cobertura o página publicada para Entre Ríos.
-- `README.md` puede quedarse atrás respecto de cambios recientes de cobertura. Para modificar datos actuales, contrastar `lib/i18n/dictionaries.ts`, `lib/provinces.ts`, `lib/stats.ts` y el código de la app cuando corresponda; no inventar cifras.
+- El mapa de cobertura de la home presenta las cuatro provincias disponibles y Entre Ríos como próximo objetivo. Esto no promete una fecha ni significa que haya cobertura o página publicada para Entre Ríos.
+- `README.md` puede quedarse atrás respecto de cambios recientes de cobertura. Para modificar datos actuales, contrastar `lib/i18n/dictionaries.ts`, `lib/provinces.ts` y el código de la app cuando corresponda; no inventar cifras.
 
 ## 2. Tecnología y comandos
 
@@ -33,7 +33,7 @@ Esta guía describe la implementación que existe en este repositorio. Antes de 
 
 | Ruta | Implementación | Función |
 | --- | --- | --- |
-| `/` | `app/page.tsx` | Home: Hero, Features/roadmap/Product Tour, galería, FAQ y CTA. Server Component que obtiene metadatos de releases y pasa etiquetas al Hero. |
+| `/` | `app/page.tsx` | Home: Hero, Features/mapa de cobertura/Product Tour, galería, FAQ y CTA. Server Component que obtiene metadatos de releases y pasa etiquetas al Hero. |
 | `/mapas-de-suelos` | `app/mapas-de-suelos/page.tsx`, `components/catalog/soil-map-catalog.tsx` | Catálogo provincial localizado. Las cuatro provincias enlazan a su página; incluye un bloque breve de texto. |
 | `/mapa-suelos-buenos-aires` | `app/mapa-suelos-buenos-aires/page.tsx` | Página SEO de Buenos Aires; metadata propia, JSON-LD y contenido compartido. |
 | `/mapa-suelos-santa-fe` | `app/mapa-suelos-santa-fe/page.tsx` | Página SEO de Santa Fe; metadata propia, JSON-LD y contenido compartido. |
@@ -77,16 +77,15 @@ Otros endpoints de descubrimiento son `app/sitemap.ts`, `app/robots.ts`, `app/ma
 - `components/home/hero-device-showcase.tsx` compone captura de Android y laptop con capas y breakpoint styles. `components/ui/device-mockup.tsx` y `laptop-mockup.tsx` representan marcos de dispositivo; no editar las capturas para corregir geometría del frame.
 - CTA Android normal apunta a Google Play (`ANDROID_DOWNLOAD_URL`); Windows apunta a `/download/windows`. El CTA final puede usar `/download/android` para el APK, excepción documentada en `lib/downloads.ts`.
 
-## 7. Features, roadmap y Product Tour
+## 7. Features, mapa de cobertura y Product Tour
 
-- `components/features/features.tsx` junta introducción, cifras, roadmap, seis capítulos del tour y escena de vinculación.
-- Estadísticas verificadas viven en `lib/stats.ts`: 386 Cartas de Suelo Buenos Aires, 213 series Santa Fe, 409 series Córdoba y 70 series San Luis son unidades diferentes. No sumarlas como si fueran el mismo tipo de dato. El contador de cobertura de la home termina en cuatro provincias.
-- `components/features/province-roadmap.tsx` solo presenta: Buenos Aires (Vinculación entre dispositivos), Santa Fe (Descarga bajo demanda), Córdoba (Nuevo motor de render) y Entre Ríos como próximo objetivo. Traducciones/estados vienen de `dictionary.features.roadmap`.
-- Animación actual del roadmap: dispara al entrar en viewport mediante `onViewportEnter` y `viewport={{ once: true, amount: 0.55 }}`. `hasAnimatedStatsRef` impide repetirla al volver a entrar. No usa progreso ligado al scroll ni intercepta rueda/touch. El primer conector BA→Santa Fe tiene `duration: 0.8s`, `delay: 0.35s` y easing `[0.22, 1, 0.36, 1]`; al llegar activa Santa Fe, espera `160ms` y empieza Santa Fe→Córdoba a `1.2s` con el mismo easing. Al llegar activa Córdoba. Los hitos aparecen escalonados; con movimiento reducido se muestran estados finales sin la secuencia. El conector a Río Negro nunca se pinta y el nodo permanece `next`/flecha gris. Si se toca el ritmo, cambiar solo el tramo solicitado.
+- `components/features/features.tsx` junta introducción, mapa de cobertura, seis capítulos del tour y escena de vinculación.
+- Las cantidades verificadas viven en `soilData` de cada provincia, en `lib/provinces.ts`: 386 Cartas de Suelo Buenos Aires, 213 series Santa Fe, 409 series Córdoba y 70 series San Luis son unidades diferentes. No sumarlas como si fueran el mismo tipo de dato. El total de provincias de la home se calcula con `publishedProvinces`.
+- `components/features/coverage-map.tsx` muestra el mapa de Argentina con las provincias publicadas (`publishedProvinces`) y Entre Ríos punteada en ámbar (`--status-preparation`) como próxima incorporación (`nextProvince` en `lib/provinces.ts`). Al entrar en viewport pinta cada provincia una sola vez, en orden, con fundidos suaves y un contador que sube con cada una (sin destellos ni rebotes, a pedido); tiene título propio (`#coverage`), antes de la introducción de funciones. En escritorio cada provincia tiene su nombre al costado, unido por una línea (`callouts`: agregar una entrada por provincia nueva), y sus datos aparecen con cursor o foco. En pantallas chicas salen en un cartel al tocar, que queda fijo y abre la página; ahí una lista `sr-only` es la alternativa accesible. Con movimiento reducido se ve el estado final. Los contornos (`argentina-map-paths.ts`) salen de GeoRef/IGN y son solo para mostrar.
 - `FeatureStory` (`components/features/feature-story.tsx`) es un capítulo memoizado con texto, progreso local y captura móvil. El orden está en `featureOrder`; imágenes y alts vienen de `featureImages` y `lib/i18n/dictionaries.ts`.
 - El Product Tour de escritorio es sticky: una laptop con la imagen del capítulo activo acompaña los capítulos de texto. `getActiveFeatureIndex()` en `lib/product-tour-scroll.ts` elige el capítulo cuyo centro está más cerca de la línea de lectura del viewport. `features.tsx` toma mediciones en `requestAnimationFrame` ante scroll pasivo/resize/pageshow y usa `ResizeObserver`; evitar lógica adicional de scroll o `setState` en cada evento sin necesidad. En mobile las capturas quedan dentro de cada capítulo, sin la composición sticky.
-- El último capítulo tiene wrapper alto y `finalHold`; preservar su comportamiento de retención. No mezclar el roadmap con la animación del Product Tour.
-- `components/features/device-linking-scene.tsx` es una escena distinta, scroll-driven y sticky, con transforms y estados de dispositivos enlazados. Al completar, conserva el mismo wrapper/pinning para evitar cambiar la altura del documento mientras se scrollea; deja que el track sticky se libere de forma natural. No intercepta wheel/touch. No modificarla cuando el pedido se limita al roadmap.
+- El último capítulo tiene wrapper alto y `finalHold`; preservar su comportamiento de retención. No mezclar el mapa de cobertura con la animación del Product Tour.
+- `components/features/device-linking-scene.tsx` es una escena distinta, scroll-driven y sticky, con transforms y estados de dispositivos enlazados. Al completar, conserva el mismo wrapper/pinning para evitar cambiar la altura del documento mientras se scrollea; deja que el track sticky se libere de forma natural. No intercepta wheel/touch. No modificarla cuando el pedido se limita al mapa de cobertura.
 
 ## 8. Catálogo y páginas provinciales
 

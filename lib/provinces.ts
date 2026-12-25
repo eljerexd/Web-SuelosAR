@@ -21,6 +21,11 @@ export interface ProvinceConfig extends ProvinceCatalogBase {
   availability: "available";
   /** Route this province's landing is served at. */
   path: string;
+  /**
+   * Verified amount of soil documents in the app. Units differ (Buenos Aires surveys vs. soil series),
+   * so they are always shown with their unit and never added together.
+   */
+  soilData: { count: number; unit: "surveys" | "series" };
   /** Key into the i18n dictionary holding this province's `ProvinceSoilMapContent`. */
   dictionaryKey: "soilMap" | "soilMapSantaFe" | "soilMapCordoba" | "soilMapSanLuis";
   /** Main product screenshot. Omit it until a real capture of this province exists: the page shows the silhouette instead. */
@@ -55,6 +60,7 @@ export const buenosAiresProvince: ProvinceConfig = {
   availability: "available",
   catalogKey: "buenosAires",
   silhouetteSrc: "/images/provinces/buenos-aires.svg",
+  soilData: { count: 386, unit: "surveys" },
   dictionaryKey: "soilMap",
   imageSrc: "/images/screenshots/captura-buenos-aires.png",
   heroImageSrc: "/images/screenshots/hero-buenos-aires.png",
@@ -68,6 +74,7 @@ export const santaFeProvince: ProvinceConfig = {
   availability: "available",
   catalogKey: "santaFe",
   silhouetteSrc: "/images/provinces/santa-fe.svg",
+  soilData: { count: 213, unit: "series" },
   dictionaryKey: "soilMapSantaFe",
   imageSrc: "/images/screenshots/captura-santa-fe.png",
   heroImageSrc: "/images/screenshots/hero-santa-fe.png",
@@ -80,6 +87,7 @@ export const cordobaProvince: ProvinceConfig = {
   availability: "available",
   catalogKey: "cordoba",
   silhouetteSrc: "/images/provinces/cordoba.svg",
+  soilData: { count: 409, unit: "series" },
   dictionaryKey: "soilMapCordoba",
   imageSrc: "/images/screenshots/captura-cordoba.png",
   heroImageSrc: "/images/screenshots/hero-cordoba.png",
@@ -93,6 +101,7 @@ export const sanLuisProvince: ProvinceConfig = {
   availability: "available",
   catalogKey: "sanLuis",
   silhouetteSrc: "/images/provinces/san-luis.svg",
+  soilData: { count: 70, unit: "series" },
   dictionaryKey: "soilMapSanLuis",
   imageSrc: "/images/screenshots/captura-san-luis.png",
   heroImageSrc: "/images/screenshots/hero-san-luis.png",
@@ -105,6 +114,9 @@ export const sanLuisProvince: ProvinceConfig = {
  * their published route and page content; upcoming entries remain non-interactive until activated.
  */
 export const provinces: readonly ProvinceCatalogConfig[] = [buenosAiresProvince, santaFeProvince, cordobaProvince, sanLuisProvince];
+
+/** Province being worked on: outlined, never colored, on the coverage map. No date is promised. */
+export const nextProvince = { slug: "entre-rios", name: "Entre Ríos" } as const;
 
 /** Provinces with a published page, in catalog order. */
 export const publishedProvinces: readonly ProvinceConfig[] = provinces.filter(
