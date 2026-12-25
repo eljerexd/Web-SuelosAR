@@ -101,6 +101,15 @@ export function SoilMapCatalog() {
               );
             })}
           </div>
+
+          <div className="mx-auto mt-16 max-w-3xl space-y-10 sm:mt-20">
+            {copy.sections.map(({ heading, paragraphs }) => (
+              <section key={heading}>
+                <h2 className="text-2xl font-bold tracking-[-0.035em] text-[var(--on-surface)] sm:text-3xl">{heading}</h2>
+                {paragraphs.map((paragraph) => <p key={paragraph} className="mt-4 text-base leading-7 text-[var(--on-surface-variant)]">{paragraph}</p>)}
+              </section>
+            ))}
+          </div>
         </div>
       </section>
     </main>

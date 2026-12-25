@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 
 import { useI18n } from "@/components/i18n/i18n-provider";
 import { FacebookIcon, InstagramIcon, TiktokIcon, YoutubeIcon } from "@/components/ui/social-icons";
+import { publishedProvinces } from "@/lib/provinces";
 import { siteConfig } from "@/lib/site";
 import { socialLinks } from "@/lib/social";
 
@@ -65,7 +66,15 @@ export function Footer() {
               <a className="rounded-md transition-colors hover:text-[var(--primary)]" href="/data-sources">{dictionary.footer.dataSource}</a>
             </p>
             <p className="mt-3 text-sm leading-6 text-[var(--on-surface-variant)]">{dictionary.footer.disclaimer}</p>
-            <p className="mt-3 text-sm leading-6 text-[var(--on-surface-variant)]"><span className="font-semibold text-[var(--on-surface)]">{dictionary.footer.coverageLabel}:</span> {dictionary.footer.coverage} {dictionary.footer.futureCoverage}</p>
+            <p className="mt-3 text-sm leading-6 text-[var(--on-surface-variant)]"><span className="font-semibold text-[var(--on-surface)]">{dictionary.footer.coverageLabel}:</span>{" "}
+              {publishedProvinces.map(({ slug, path, catalogKey }, index) => (
+                <span key={slug}>
+                  {index > 0 ? " · " : ""}
+                  <a className="rounded-md underline decoration-[var(--outline-variant)] underline-offset-4 transition-colors hover:text-[var(--primary)]" href={path}>{dictionary.catalog.provinceLinkPrefix} {dictionary.catalog.cards[catalogKey].title}</a>
+                </span>
+              ))}
+              . {dictionary.footer.futureCoverage}
+            </p>
           </div>
         </div>
 

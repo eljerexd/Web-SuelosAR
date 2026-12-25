@@ -4,10 +4,11 @@
  * added together. Province count-up and roadmap connectors share the entrance sequence.
  */
 export const homeStats = {
-  provinces: { start: 1, end: 3 },
+  provinces: { start: 1, end: 4 },
   soilMaps: {
     buenosAires: 386,
     santaFe: 213,
     cordoba: 409,
+    sanLuis: 70,
   },
 } as const;

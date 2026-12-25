@@ -7,8 +7,9 @@ const es = {
     name: "SuelosAR",
   },
   meta: {
-    title: "SuelosAR | Mapas de Suelos de Buenos Aires y Santa Fe",
-description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, series de suelo y herramientas GIS, también sin conexión. Para Android y Windows.",  },
+    title: "Mapas y Cartas de Suelo: Buenos Aires, Santa Fe y más | SuelosAR",
+    description: "Mapas y cartas de suelo de Buenos Aires, Santa Fe, Córdoba y San Luis, con cartografía del INTA. App gratis para Android y Windows, también sin conexión.",
+  },
   language: {
     selectorLabel: "Seleccionar idioma",
     spanish: "Español",
@@ -51,7 +52,8 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     subtitle: {
       beforeProvinces: "Mapas de suelos, Cartas de Suelo y herramientas GIS para la agronomía y la planificación agrícola en ",
       conjunction: ", ",
-      afterProvinces: " y Córdoba, Argentina. Pensado para productores agropecuarios, consultores, investigadores y estudiantes.",
+      lastConjunction: " y ",
+      afterProvinces: ", Argentina. Pensado para productores agropecuarios, consultores, investigadores y estudiantes.",
     },
     statisticsIntro: "SuelosAR actualmente cuenta con",
     statistics: {
@@ -59,6 +61,7 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
       buenosAires: { label: "Cartas de Suelo · Buenos Aires" },
       santaFe: { label: "Series de suelo · Santa Fe" },
       cordoba: { label: "Series de suelo · Córdoba" },
+      sanLuis: { label: "Series de suelo · San Luis" },
     },
     roadmap: {
       buenosAires: "Buenos Aires",
@@ -82,7 +85,7 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
       favorites: "Favoritos",
     },
     items: [
-      { title: "Mapa GIS interactivo", description: "Explorá mapas de suelos de Buenos Aires, Santa Fe y Córdoba en un entorno GIS rápido e intuitivo, diseñado para el trabajo de campo.", imageAlt: "Mapa GIS interactivo de SuelosAR con cartografía de suelos de Buenos Aires, Santa Fe y Córdoba" },
+      { title: "Mapa GIS interactivo", description: "Explorá mapas de suelos de Buenos Aires, Santa Fe, Córdoba y San Luis en un entorno GIS rápido e intuitivo, diseñado para el trabajo de campo.", imageAlt: "Mapa GIS interactivo de SuelosAR con cartografía de suelos de Buenos Aires, Santa Fe, Córdoba y San Luis" },
       { title: "Cartografía oficial", description: "Consultá Cartas de Suelo con información de unidades cartográficas, series de suelo y descripciones del paisaje directamente desde el mapa.", imageAlt: "Carta de Suelo con unidades cartográficas y series de suelo en SuelosAR" },
       { title: "Visor PDF integrado", description: "Abrí informes oficiales de suelos al instante sin salir de la aplicación.", imageAlt: "Informe oficial de suelos abierto en el visor PDF integrado de SuelosAR" },
       { title: "Herramientas de medición", description: "Medí distancias y superficies directamente sobre el mapa para la planificación y el análisis a campo.", imageAlt: "Herramientas de medición de distancias y superficies sobre el mapa" },
@@ -91,8 +94,8 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     ],
   },
   catalog: {
-    metaTitle: "Mapas de suelos de Argentina",
-    metaDescription: "Consultá mapas de suelos y cartografía provincial disponible en SuelosAR. Explorá las páginas de Buenos Aires y Santa Fe.",
+    metaTitle: "Mapa de suelos de Argentina por provincia",
+    metaDescription: "Mapas y cartas de suelo de Argentina por provincia: Buenos Aires, Santa Fe, Córdoba y San Luis. Qué información hay en cada una y cómo consultarla gratis.",
     eyebrow: "Cartografía provincial disponible",
     title: "Mapas de suelos de Argentina",
     description: "Conocé qué cartografía de suelos está disponible en cada provincia, cómo se organiza y cómo acceder a ella mediante SuelosAR.",
@@ -107,12 +110,20 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
       },
       cordoba: {
         title: "Córdoba",
-        description: "La cartografía de suelos de Córdoba está en preparación.",
+        description: "Recorré las unidades de suelo sobre el mapa y abrí las fichas de 409 series.",
+      },
+      sanLuis: {
+        title: "San Luis",
+        description: "Consultá 70 series de suelo y la composición de cada unidad en siete hojas.",
       },
     },
     availableLabel: "Disponible",
     preparationLabel: "En preparación",
     cardLinkLabel: "Conocer la cartografía",
+    provinceLinkPrefix: "Mapa de suelos de",
+    sections: [
+      { heading: "Mapa de suelos de Argentina, provincia por provincia", paragraphs: ["SuelosAR reúne mapas y cartas de suelo de Buenos Aires, Santa Fe, Córdoba y San Luis, con cartografía del INTA y organismos provinciales. Elegí tu provincia para ver qué series y cartas incluye, y consultalas gratis en Android o Windows, también sin conexión."] },
+    ],
   },
   gallery: {
     title: "SuelosAR en Android",
@@ -129,15 +140,22 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     items: [
       { question: "¿Qué es SuelosAR?", answer: "SuelosAR es una aplicación independiente para Android y Windows que permite consultar cartografía de suelos y trabajar con herramientas GIS." },
       { question: "¿Funciona sin internet?", answer: "Sí. La cartografía y las herramientas principales siguen disponibles sin conexión." },
-      { question: "¿Qué provincias incluye actualmente?", answer: "La aplicación incluye cartografía de Buenos Aires, Santa Fe y Córdoba." },
+      { question: "¿Qué provincias incluye actualmente?", answer: "La aplicación incluye cartografía de Buenos Aires, Santa Fe, Córdoba y San Luis." },
       { question: "¿Dónde puedo ver el mapa de suelos de la Provincia de Buenos Aires?", answer: "La página provincial detalla la cobertura disponible y cómo consultarla.", link: { href: "/mapa-suelos-buenos-aires", label: "Ver el mapa y las Cartas de Suelo de Buenos Aires." } },
       { question: "¿Dónde puedo ver el mapa de suelos de la Provincia de Santa Fe?", answer: "La página provincial explica el documento consolidado y cómo consultar sus series.", link: { href: "/mapa-suelos-santa-fe", label: "Ver las series de suelo de Santa Fe." } },
-      { question: "¿De dónde provienen los datos?", answer: "La información proviene de Cartas de Suelo y cartografía oficial publicada por el INTA.", link: { href: "/data-sources", label: "Consultá las fuentes de cartografía de suelos." } },
+      { question: "¿Dónde puedo ver el mapa de suelos de la Provincia de Córdoba?", answer: "La página provincial explica qué series y unidades incluye y a qué escala.", link: { href: "/mapa-suelos-cordoba", label: "Ver el mapa y las series de suelo de Córdoba." } },
+      { question: "¿Dónde puedo ver el mapa de suelos de la Provincia de San Luis?", answer: "La página provincial detalla las hojas disponibles y la composición de sus unidades.", link: { href: "/mapa-suelos-san-luis", label: "Ver el mapa y las series de suelo de San Luis." } },
+      { question: "¿De dónde provienen los datos?", answer: "La información proviene de Cartas de Suelo y cartografía del INTA y, en Córdoba y San Luis, también de los gobiernos provinciales.", link: { href: "/data-sources", label: "Consultá las fuentes de cartografía de suelos." } },
       { question: "¿Es gratuita?", answer: "Sí. SuelosAR se puede descargar y utilizar de forma gratuita." },
       { question: "¿Qué dispositivos son compatibles?", answer: "SuelosAR es compatible con Android 10 o posterior y Windows 10/11." },
     ],
   },
   soilMap: {
+    nameIndex: {
+      title: "Cartas de Suelo de Buenos Aires por localidad",
+      text: "Buscá tu zona en el listado: Pergamino, Junín, Balcarce, Tandil, Tres Arroyos, Bahía Blanca, Olavarría y muchas más. Cada nombre es una Carta de Suelo o una ficha de serie que podés abrir en SuelosAR.",
+      toggle: "Ver todas las cartas y fichas",
+    },
     badge: "Provincia de Buenos Aires",
     title: "Mapa de Suelos de la Provincia de Buenos Aires",
     subtitle: "Consultá las 386 Cartas de Suelo de Buenos Aires en PDF y sin conexión, basadas en fuentes oficiales del INTA.",
@@ -176,7 +194,7 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     },
     coverage: {
       title: "Cobertura actual",
-      text: "Otras provincias se sumarán si existen fuentes oficiales disponibles.",
+      text: "386 Cartas de Suelo por localidad y 17 fichas de series de suelo de los partidos de Patagones y Villarino. SuelosAR también cubre Santa Fe, Córdoba y San Luis.",
     },
     faq: {
       title: "Preguntas frecuentes",
@@ -185,12 +203,12 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
         { question: "¿Qué es una Carta de Suelo?", answer: "El informe oficial que describe una unidad cartográfica y sus series de suelo asociadas." },
         { question: "¿Qué diferencia hay entre un mapa de suelos y una Carta de Suelo?", answer: "El mapa muestra la ubicación de cada unidad; la Carta de Suelo la describe en detalle." },
         { question: "¿Qué información puedo consultar en la cartografía?", answer: "Unidades cartográficas, series de suelo, descripciones del paisaje y Cartas de Suelo en PDF." },
+        { question: "¿Hay información de suelos de Patagones y Villarino?", answer: "Sí. SuelosAR incluye 17 fichas de series de suelo de Patagones y Villarino, además de las 386 Cartas de Suelo de la provincia." },
       ],
     },
     closing: {
       title: "¿Querés explorar esta cartografía vos mismo?",
       text: "Descargá SuelosAR para Android o Windows.",
-      crossLinkLabel: "Conocé el mapa de suelos de Santa Fe.",
     },
     imageAlt: "Carta de Suelo con unidades cartográficas y series de suelo consultada en SuelosAR",
     deviceLabel: "Ejemplo de una Carta de Suelo",
@@ -200,6 +218,11 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     },
   },
   soilMapSantaFe: {
+    nameIndex: {
+      title: "Series de suelo de Santa Fe por nombre",
+      text: "Muchas series llevan el nombre de una localidad: Zavalla, Rafaela, Casilda, Venado Tuerto, Reconquista, Esperanza o Tostado. Buscá la tuya: cada ficha se puede abrir en SuelosAR.",
+      toggle: "Ver las 213 series de Santa Fe",
+    },
     badge: "Provincia de Santa Fe",
     title: "Mapa de Suelos de la Provincia de Santa Fe",
     subtitle: "213 series de suelo en un documento consolidado de 640 páginas del INTA EEA Rafaela.",
@@ -238,7 +261,7 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     },
     coverage: {
       title: "Cobertura actual",
-      text: "Disponible para Android y Windows, con uso offline, junto a la cobertura de la Provincia de Buenos Aires.",
+      text: "Disponible para Android y Windows, con uso offline, junto a Buenos Aires, Córdoba y San Luis.",
     },
     faq: {
       title: "Preguntas frecuentes",
@@ -253,7 +276,6 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     closing: {
       title: "¿Querés consultar las series de suelo de Santa Fe?",
       text: "Descargá SuelosAR para Android o Windows.",
-      crossLinkLabel: "Conocé el mapa de suelos de Buenos Aires.",
     },
     imageAlt: "Entorno GIS de SuelosAR utilizado para consultar cartografía de suelos",
     deviceLabel: "Ejemplo del entorno GIS de SuelosAR",
@@ -261,6 +283,206 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
       headline: "213 series de suelo.",
       supporting: "Una fuente consolidada de 640 páginas del INTA EEA Rafaela.",
     },
+  },
+  soilMapCordoba: {
+    nameIndex: {
+      title: "Series de suelo de Córdoba por nombre",
+      text: "Muchas series llevan el nombre de una localidad: Río Cuarto, Marcos Juárez, Villa María, San Francisco, Oncativo, Laboulaye o Jesús María. Buscá la tuya: cada ficha se puede abrir en SuelosAR.",
+      toggle: "Ver las 409 series de Córdoba",
+    },
+    badge: "Provincia de Córdoba",
+    title: "Mapa de Suelos de la Provincia de Córdoba",
+    subtitle: "409 series de suelo y unidades cartográficas sobre el mapa, a partir de las Cartas de Suelos del INTA y el Gobierno de Córdoba.",
+    intro: {
+      title: "¿Qué cubre SuelosAR en Córdoba?",
+      paragraph: "SuelosAR muestra las unidades de suelo de Córdoba sobre el mapa y las vincula con la descripción de sus series: 409 fichas reunidas en un PDF de 833 páginas.",
+    },
+    glossary: [
+      {
+        term: "Unidad cartográfica",
+        description: "Cada área delimitada en el mapa, con su símbolo, clase de capacidad de uso e índice de productividad cuando la fuente los informa.",
+      },
+      {
+        term: "Serie de suelo",
+        description: "Clasifica el tipo de suelo y sus propiedades. Córdoba reúne 409 en la aplicación.",
+      },
+      {
+        term: "Hoja",
+        description: "Cada porción del territorio en que se publican las Cartas de Suelos, identificada con el nombre de una localidad.",
+      }
+    ],
+    inta: {
+      title: "Cartas de Suelos de Córdoba e INTA",
+      paragraph: "La información proviene de las Cartas de Suelos de Córdoba, del INTA y el Gobierno de Córdoba, sin implicar afiliación con esos organismos.",
+      linkLabel: "Conocé las fuentes de datos.",
+    },
+    stats: [
+      {
+        value: "409",
+        label: "Series de suelo",
+      },
+      {
+        value: "59",
+        label: "Hojas con paisaje descripto",
+      },
+      {
+        value: "833",
+        label: "Páginas de fichas",
+      }
+    ],
+    usage: {
+      title: "¿Para qué sirve?",
+      items: [
+        "Reconocer qué suelos hay en un campo o una zona de la provincia.",
+        "Consultar la capacidad de uso y el paisaje de cada unidad.",
+        "Planificar decisiones agrícolas y productivas.",
+        "Dar apoyo al trabajo de campo con GPS.",
+      ]
+    },
+    howTo: {
+      title: "¿Cómo consultarla?",
+      text: "Tocá una unidad en el mapa de Córdoba para ver sus series y abrir la ficha en PDF, o buscá la serie por su nombre.",
+      linkLabel: "Ver todas las funcionalidades.",
+    },
+    coverage: {
+      title: "Cobertura actual",
+      text: "Disponible para Android y Windows, junto a Buenos Aires, Santa Fe y San Luis. La cartografía de base es 1:50.000 y 1:100.000, con cobertura residual 1:500.000.",
+    },
+    faq: {
+      title: "Preguntas frecuentes",
+      items: [
+        {
+          question: "¿Cuántas series de suelo de Córdoba incluye SuelosAR?",
+          answer: "SuelosAR incluye las fichas de 409 series de suelo de Córdoba, reunidas en un PDF de 833 páginas.",
+        },
+        {
+          question: "¿Dónde puedo ver las Cartas de Suelo de Córdoba?",
+          answer: "En SuelosAR podés recorrer las unidades de suelo de Córdoba sobre el mapa y abrir la ficha de cada serie. La publicación original corresponde al INTA y al Gobierno de Córdoba.",
+        },
+        {
+          question: "¿A qué escala está el mapa de suelos de Córdoba?",
+          answer: "La cartografía combina escalas 1:50.000 y 1:100.000, con cobertura residual 1:500.000 donde no hay información más detallada.",
+        },
+        {
+          question: "¿Funciona sin conexión en Córdoba?",
+          answer: "Sí. En Android, primero descargás la cartografía de la provincia desde la aplicación; después podés usarla sin conexión.",
+        },
+        {
+          question: "¿SuelosAR es un producto oficial del INTA?",
+          answer: "No. SuelosAR es un proyecto independiente que utiliza fuentes públicas, sin afiliación ni respaldo oficial del INTA ni del Gobierno de Córdoba.",
+        }
+      ],
+    },
+    closing: {
+      title: "¿Querés consultar los suelos de Córdoba?",
+      text: "Descargá SuelosAR para Android o Windows.",
+    },
+    imageAlt: "Listado de series de suelo de Córdoba en SuelosAR",
+    deviceLabel: "Listado de series de suelo de Córdoba en SuelosAR",
+    showcase: {
+      headline: "409 series de suelo.",
+      supporting: "Cartas de Suelos del INTA y el Gobierno de Córdoba.",
+    }
+  },
+  soilMapSanLuis: {
+    nameIndex: {
+      title: "Series de suelo de San Luis por nombre",
+      text: "Muchas series llevan el nombre de una localidad: Villa Mercedes, Buena Esperanza, Naschel, Quines, Arizona, Batavia o Fraga. Buscá la tuya: cada ficha se puede abrir en SuelosAR.",
+      toggle: "Ver las 70 series de San Luis",
+    },
+    badge: "Provincia de San Luis",
+    title: "Mapa de Suelos de la Provincia de San Luis",
+    subtitle: "70 series de suelo y la composición de las unidades cartográficas, a partir de las Cartas de Suelos del INTA.",
+    intro: {
+      title: "¿Qué cubre SuelosAR en San Luis?",
+      paragraph: "SuelosAR muestra las unidades de suelo de San Luis sobre el mapa. En 379 de ellas podés ver qué series las componen y en qué porcentaje, y abrir la ficha de cada una de las 70 series.",
+    },
+    glossary: [
+      {
+        term: "Unidad cartográfica",
+        description: "Cada área delimitada en el mapa. Puede ser una consociación, una asociación, un complejo o un grupo de suelos.",
+      },
+      {
+        term: "Serie de suelo",
+        description: "Clasifica el tipo de suelo y sus propiedades. San Luis reúne 70 fichas en la aplicación.",
+      },
+      {
+        term: "Composición",
+        description: "Las series que forman una unidad, con el porcentaje y la fase que informa la Carta de Suelos.",
+      }
+    ],
+    inta: {
+      title: "Cartas de Suelos de San Luis e INTA",
+      paragraph: "La información proviene del INTA y el Gobierno de la Provincia de San Luis, sin implicar afiliación con esos organismos.",
+      linkLabel: "Conocé las fuentes de datos.",
+    },
+    stats: [
+      {
+        value: "70",
+        label: "Series de suelo",
+      },
+      {
+        value: "379",
+        label: "Unidades con composición",
+      },
+      {
+        value: "7",
+        label: "Hojas",
+      }
+    ],
+    usage: {
+      title: "¿Para qué sirve?",
+      items: [
+        "Reconocer qué suelos hay en un campo o una zona de la provincia.",
+        "Conocer el porcentaje de cada serie dentro de una unidad.",
+        "Planificar decisiones agrícolas y ganaderas.",
+        "Dar apoyo al trabajo de campo con GPS.",
+      ]
+    },
+    howTo: {
+      title: "¿Cómo consultarla?",
+      text: "Tocá una unidad en el mapa de San Luis para ver su composición y su paisaje, y abrí desde ahí la ficha de cada serie.",
+      linkLabel: "Ver todas las funcionalidades.",
+    },
+    coverage: {
+      title: "Cobertura actual",
+      text: "Hojas Arizona, Buena Esperanza, Concarán, Martín de Loyola y Varela, San Luis, Villa General Roca y Villa Mercedes. Disponible para Android y Windows, junto a Buenos Aires, Santa Fe y Córdoba.",
+    },
+    faq: {
+      title: "Preguntas frecuentes",
+      items: [
+        {
+          question: "¿Cuántas series de suelo de San Luis incluye SuelosAR?",
+          answer: "SuelosAR incluye las fichas de 70 series de suelo de San Luis, reunidas en un PDF de 144 páginas.",
+        },
+        {
+          question: "¿Qué Cartas de Suelo de San Luis están disponibles?",
+          answer: "La composición de las unidades proviene de siete hojas: Arizona, Buena Esperanza, Concarán, Martín de Loyola y Varela, San Luis, Villa General Roca y Villa Mercedes.",
+        },
+        {
+          question: "¿Qué información muestra cada unidad?",
+          answer: "El tipo de unidad, las series que la componen con su porcentaje y fase, y la descripción del paisaje, cuando la fuente los informa.",
+        },
+        {
+          question: "¿Funciona sin conexión en San Luis?",
+          answer: "Sí. En Android, primero descargás la cartografía de la provincia desde la aplicación; después podés usarla sin conexión.",
+        },
+        {
+          question: "¿SuelosAR es un producto oficial del INTA?",
+          answer: "No. SuelosAR es un proyecto independiente, sin afiliación ni respaldo oficial del INTA ni del Gobierno de San Luis.",
+        }
+      ],
+    },
+    closing: {
+      title: "¿Querés consultar los suelos de San Luis?",
+      text: "Descargá SuelosAR para Android o Windows.",
+    },
+    imageAlt: "Listado de series de suelo de San Luis en SuelosAR",
+    deviceLabel: "Listado de series de suelo de San Luis en SuelosAR",
+    showcase: {
+      headline: "70 series de suelo.",
+      supporting: "Con la composición de cada unidad cartográfica.",
+    }
   },
   downloadUnavailable: {
     eyebrow: "Descarga temporalmente no disponible",
@@ -279,12 +501,12 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
   },
   cta: {
     title: "Llevá la cartografía oficial al campo.",
-    description: "Descargá SuelosAR y consultá cartografía de suelos de Buenos Aires, Santa Fe y Córdoba, incluso sin conexión.",
+    description: "Descargá SuelosAR y consultá cartografía de suelos de Buenos Aires, Santa Fe, Córdoba y San Luis, incluso sin conexión.",
     downloadAndroid: "Descargar para Android",
     downloadOfflineApk: "Descargar APK Offline",
     downloadWindows: "Descargar para Windows",
     trustLabel: "Información de confianza",
-    badges: ["Buenos Aires, Santa Fe y Córdoba", "Basado en cartografía oficial del INTA", "Funciona sin conexión"],
+    badges: ["Buenos Aires, Santa Fe, Córdoba y San Luis", "Basado en cartografía oficial del INTA", "Funciona sin conexión"],
     provincesLinkLabel: "Explorar provincias",
   },
   footer: {
@@ -309,7 +531,6 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
     dataSource: "Cartografía oficial de suelos publicada por el INTA.",
     disclaimer: "SuelosAR es un proyecto independiente y no está afiliado ni cuenta con el respaldo oficial del INTA.",
     coverageLabel: "Cobertura actual",
-    coverage: "Buenos Aires, Santa Fe y Córdoba.",
     futureCoverage: "La cobertura puede cambiar entre versiones.",
     contactTitle: "Contacto",
     github: "GitHub",
@@ -353,11 +574,11 @@ description: "Mapas de suelos de Buenos Aires y Santa Fe: Cartas de Suelo, serie
       },
       dataSources: {
         title: "Fuentes de cartografía de suelos",
-        intro: "SuelosAR organiza y presenta cartografía de suelos de las Provincias de Buenos Aires y Santa Fe para facilitar su consulta en dispositivos Android y Windows.",
+        intro: "SuelosAR organiza y presenta cartografía de suelos de las Provincias de Buenos Aires, Santa Fe, Córdoba y San Luis para facilitar su consulta en dispositivos Android y Windows.",
         sections: [
-          { heading: "Fuente cartográfica", paragraphs: ["La información de suelos de la Provincia de Buenos Aires se basa en cartografía oficial publicada por el Instituto Nacional de Tecnología Agropecuaria (INTA).", "La información de suelos de la Provincia de Santa Fe proviene del documento consolidado de series de suelo elaborado por el INTA EEA Rafaela."] },
+          { heading: "Fuente cartográfica", paragraphs: ["La información de suelos de la Provincia de Buenos Aires se basa en cartografía oficial publicada por el Instituto Nacional de Tecnología Agropecuaria (INTA).", "La información de suelos de la Provincia de Santa Fe proviene del documento consolidado de series de suelo elaborado por el INTA EEA Rafaela.", "La información de suelos de la Provincia de Córdoba proviene de las Cartas de Suelos de Córdoba, del INTA y el Gobierno de Córdoba.", "La información de suelos de la Provincia de San Luis proviene del INTA y el Gobierno de la Provincia de San Luis; la composición de las unidades se tomó de las Cartas de Suelos del INTA."] },
           { heading: "Titularidad", paragraphs: ["Los datos, documentos, denominaciones y materiales originales pertenecen a sus respectivas organizaciones y titulares. Su inclusión en SuelosAR no transfiere derechos de propiedad ni implica patrocinio."] },
-          { heading: "Cobertura actual", paragraphs: ["La versión actual incluye las Provincias de Buenos Aires y Santa Fe. La cobertura puede ampliarse en versiones futuras cuando existan fuentes adecuadas y se complete su integración técnica."] },
+          { heading: "Cobertura actual", paragraphs: ["La versión actual incluye las Provincias de Buenos Aires, Santa Fe, Córdoba y San Luis. La cobertura puede ampliarse en versiones futuras cuando existan fuentes adecuadas y se complete su integración técnica."] },
           { heading: "Actualización y verificación", paragraphs: ["La fecha, escala y precisión dependen de cada fuente original. Para decisiones críticas se recomienda consultar también la publicación oficial correspondiente y verificar la información sobre el terreno."] },
         ],
       },
@@ -390,8 +611,8 @@ const en: Dictionary = {
     name: "SuelosAR",
   },
   meta: {
-    title: "Buenos Aires and Santa Fe Soil Maps | SuelosAR",
-    description: "Soil maps and official cartography for Buenos Aires and Santa Fe Provinces: soil surveys, soil series and GIS tools, also offline. Available for Android and Windows.",
+    title: "Soil Maps and Surveys: Buenos Aires, Santa Fe and More | SuelosAR",
+    description: "Soil maps and surveys for Buenos Aires, Santa Fe, Córdoba and San Luis, based on INTA cartography. Free app for Android and Windows, also offline.",
   },
   language: {
     selectorLabel: "Select language",
@@ -435,7 +656,8 @@ const en: Dictionary = {
     subtitle: {
       beforeProvinces: "Soil maps, soil surveys and GIS tools for agronomy and agricultural planning in ",
       conjunction: ", ",
-      afterProvinces: " and Córdoba, Argentina. Built for agricultural producers, consultants, researchers and students.",
+      lastConjunction: " and ",
+      afterProvinces: ", Argentina. Built for agricultural producers, consultants, researchers and students.",
     },
     statisticsIntro: "SuelosAR currently includes",
     statistics: {
@@ -443,6 +665,7 @@ const en: Dictionary = {
       buenosAires: { label: "Soil surveys · Buenos Aires" },
       santaFe: { label: "Soil series · Santa Fe" },
       cordoba: { label: "Soil series · Córdoba" },
+      sanLuis: { label: "Soil series · San Luis" },
     },
     roadmap: {
       buenosAires: "Buenos Aires",
@@ -466,7 +689,7 @@ const en: Dictionary = {
       favorites: "Favorites",
     },
     items: [
-      { title: "Interactive GIS Map", description: "Explore soil maps of Buenos Aires, Santa Fe and Córdoba in a fast, intuitive GIS environment designed for field work.", imageAlt: "Interactive SuelosAR GIS map displaying soil maps of Buenos Aires, Santa Fe and Córdoba" },
+      { title: "Interactive GIS Map", description: "Explore soil maps of Buenos Aires, Santa Fe, Córdoba and San Luis in a fast, intuitive GIS environment designed for field work.", imageAlt: "Interactive SuelosAR GIS map displaying soil maps of Buenos Aires, Santa Fe, Córdoba and San Luis" },
       { title: "Official Cartography", description: "Consult soil surveys with mapping units, soil series and landscape descriptions directly from the map.", imageAlt: "SuelosAR soil survey with mapping units, soil series and landscape information" },
       { title: "Integrated PDF Viewer", description: "Open official soil reports instantly without leaving the application.", imageAlt: "Official soil report open in the integrated SuelosAR PDF viewer" },
       { title: "Measurement Tools", description: "Measure distances and areas directly on the map for planning and field analysis.", imageAlt: "Distance and area measurement tools displayed on the map" },
@@ -476,7 +699,7 @@ const en: Dictionary = {
   },
   catalog: {
     metaTitle: "Soil Maps of Argentina",
-    metaDescription: "Explore the provincial soil maps and cartography currently available in SuelosAR, including pages for Buenos Aires and Santa Fe.",
+    metaDescription: "Soil maps and surveys of Argentina by province: Buenos Aires, Santa Fe, Córdoba and San Luis. See what each one includes and how to consult it for free.",
     eyebrow: "Available provincial cartography",
     title: "Soil Maps of Argentina",
     description: "See what soil cartography is available in each province, how it is organized, and how to access it through SuelosAR.",
@@ -491,12 +714,20 @@ const en: Dictionary = {
       },
       cordoba: {
         title: "Córdoba",
-        description: "Soil cartography for Córdoba is in preparation.",
+        description: "Browse soil units on the map and open the sheets for 409 series.",
+      },
+      sanLuis: {
+        title: "San Luis",
+        description: "Consult 70 soil series and the composition of each unit across seven map sheets.",
       },
     },
     availableLabel: "Available",
     preparationLabel: "In preparation",
     cardLinkLabel: "Explore the soil information",
+    provinceLinkPrefix: "Soil map of",
+    sections: [
+      { heading: "Soil map of Argentina, province by province", paragraphs: ["SuelosAR brings together soil maps and surveys for Buenos Aires, Santa Fe, Córdoba and San Luis, with cartography from INTA and provincial agencies. Choose your province to see which series and surveys it includes, and consult them for free on Android or Windows, also offline."] },
+    ],
   },
   gallery: {
     title: "SuelosAR on Android",
@@ -513,15 +744,22 @@ const en: Dictionary = {
     items: [
       { question: "What is SuelosAR?", answer: "SuelosAR is an independent Android and Windows application for consulting soil cartography and working with GIS tools." },
       { question: "Does it work without internet?", answer: "Yes. The cartography and core tools remain available without a connection." },
-      { question: "Which provinces are currently included?", answer: "The application includes soil cartography for Buenos Aires, Santa Fe and Córdoba." },
+      { question: "Which provinces are currently included?", answer: "The application includes soil cartography for Buenos Aires, Santa Fe, Córdoba and San Luis." },
       { question: "Where can I see the Buenos Aires Province soil map?", answer: "The provincial page explains its available coverage and how to consult it.", link: { href: "/mapa-suelos-buenos-aires", label: "View Buenos Aires maps and soil surveys." } },
       { question: "Where can I see the Santa Fe Province soil map?", answer: "The provincial page explains the consolidated document and how to consult its soil series.", link: { href: "/mapa-suelos-santa-fe", label: "View Santa Fe soil series." } },
-      { question: "Where does the data come from?", answer: "The information comes from official INTA soil maps and soil survey publications.", link: { href: "/data-sources", label: "Review the soil cartography sources." } },
+      { question: "Where can I see the Córdoba Province soil map?", answer: "The provincial page explains which series and units it includes and at what scale.", link: { href: "/mapa-suelos-cordoba", label: "View the Córdoba map and soil series." } },
+      { question: "Where can I see the San Luis Province soil map?", answer: "The provincial page details the available sheets and the composition of their units.", link: { href: "/mapa-suelos-san-luis", label: "View the San Luis map and soil series." } },
+      { question: "Where does the data come from?", answer: "The information comes from INTA soil maps and surveys and, in Córdoba and San Luis, also from the provincial governments.", link: { href: "/data-sources", label: "Review the soil cartography sources." } },
       { question: "Is it free?", answer: "Yes. SuelosAR can be downloaded and used free of charge." },
       { question: "Which devices are supported?", answer: "SuelosAR supports Android 10 or later and Windows 10/11." },
     ],
   },
   soilMap: {
+    nameIndex: {
+      title: "Buenos Aires soil surveys by locality",
+      text: "Find your area in the list: Pergamino, Junín, Balcarce, Tandil, Tres Arroyos, Bahía Blanca, Olavarría and many more. Each name is a soil survey or series sheet you can open in SuelosAR.",
+      toggle: "View all surveys and sheets",
+    },
     badge: "Buenos Aires Province",
     title: "Soil Map of Buenos Aires Province",
     subtitle: "Consult 386 Buenos Aires soil surveys in PDF, offline, based on official INTA sources.",
@@ -560,7 +798,7 @@ const en: Dictionary = {
     },
     coverage: {
       title: "Current coverage",
-      text: "Other provinces will be added if official sources become available.",
+      text: "386 soil surveys by locality and 17 soil series sheets for the Patagones and Villarino districts. SuelosAR also covers Santa Fe, Córdoba and San Luis.",
     },
     faq: {
       title: "Frequently asked questions",
@@ -569,12 +807,12 @@ const en: Dictionary = {
         { question: "What is a soil survey?", answer: "The official report that describes a mapping unit and its associated soil series." },
         { question: "What's the difference between a soil map and a soil survey?", answer: "The map shows the location of each unit; the soil survey describes it in detail." },
         { question: "What information can I consult in the cartography?", answer: "Mapping units, soil series, landscape descriptions and soil surveys in PDF." },
+        { question: "Is there soil information for Patagones and Villarino?", answer: "Yes. SuelosAR includes 17 soil series sheets for Patagones and Villarino, in addition to the province's 386 soil surveys." },
       ],
     },
     closing: {
       title: "Want to explore this cartography yourself?",
       text: "Download SuelosAR for Android or Windows.",
-      crossLinkLabel: "Check out the Santa Fe soil map.",
     },
     imageAlt: "Soil survey with mapping units and soil series consulted in SuelosAR",
     deviceLabel: "Example of a soil survey",
@@ -584,6 +822,11 @@ const en: Dictionary = {
     },
   },
   soilMapSantaFe: {
+    nameIndex: {
+      title: "Santa Fe soil series by name",
+      text: "Many series are named after a locality: Zavalla, Rafaela, Casilda, Venado Tuerto, Reconquista, Esperanza or Tostado. Find yours: every sheet can be opened in SuelosAR.",
+      toggle: "View the 213 Santa Fe series",
+    },
     badge: "Santa Fe Province",
     title: "Soil Map of Santa Fe Province",
     subtitle: "213 soil series in a 640-page consolidated document from INTA EEA Rafaela.",
@@ -622,7 +865,7 @@ const en: Dictionary = {
     },
     coverage: {
       title: "Current coverage",
-      text: "Available for Android and Windows, with offline use, alongside coverage of Buenos Aires Province.",
+      text: "Available for Android and Windows, with offline use, alongside Buenos Aires, Córdoba and San Luis.",
     },
     faq: {
       title: "Frequently asked questions",
@@ -637,7 +880,6 @@ const en: Dictionary = {
     closing: {
       title: "Want to consult Santa Fe's soil series?",
       text: "Download SuelosAR for Android or Windows.",
-      crossLinkLabel: "Check out the Buenos Aires soil map.",
     },
     imageAlt: "SuelosAR GIS environment used to consult soil cartography",
     deviceLabel: "Example of the SuelosAR GIS environment",
@@ -645,6 +887,206 @@ const en: Dictionary = {
       headline: "213 soil series.",
       supporting: "A consolidated 640-page source from INTA EEA Rafaela.",
     },
+  },
+  soilMapCordoba: {
+    nameIndex: {
+      title: "Córdoba soil series by name",
+      text: "Many series are named after a locality: Río Cuarto, Marcos Juárez, Villa María, San Francisco, Oncativo, Laboulaye or Jesús María. Find yours: every sheet can be opened in SuelosAR.",
+      toggle: "View the 409 Córdoba series",
+    },
+    badge: "Córdoba Province",
+    title: "Soil Map of Córdoba Province",
+    subtitle: "409 soil series and mapping units on the map, based on the soil surveys by INTA and the Government of Córdoba.",
+    intro: {
+      title: "What does SuelosAR cover in Córdoba?",
+      paragraph: "SuelosAR shows Córdoba's soil units on the map and links them to their series descriptions: 409 sheets in an 833-page PDF.",
+    },
+    glossary: [
+      {
+        term: "Mapping unit",
+        description: "Each area delimited on the map, with its symbol, land capability class and productivity index when the source reports them.",
+      },
+      {
+        term: "Soil series",
+        description: "Classifies the soil type and its properties. The app includes 409 for Córdoba.",
+      },
+      {
+        term: "Map sheet",
+        description: "Each portion of the territory in which the soil surveys are published, named after a locality.",
+      }
+    ],
+    inta: {
+      title: "Córdoba Soil Surveys and INTA",
+      paragraph: "The information comes from the Córdoba soil surveys by INTA and the Government of Córdoba, without implying affiliation with them.",
+      linkLabel: "Learn about the data sources.",
+    },
+    stats: [
+      {
+        value: "409",
+        label: "Soil series",
+      },
+      {
+        value: "59",
+        label: "Sheets with landscape notes",
+      },
+      {
+        value: "833",
+        label: "Pages of series sheets",
+      }
+    ],
+    usage: {
+      title: "What is it used for?",
+      items: [
+        "Identify the soils in a field or area of the province.",
+        "Check the land capability and landscape of each unit.",
+        "Plan agricultural and production decisions.",
+        "Support field work with GPS.",
+      ]
+    },
+    howTo: {
+      title: "How to consult it?",
+      text: "Tap a unit on the Córdoba map to see its series and open the PDF sheet, or search for a series by name.",
+      linkLabel: "See all SuelosAR features.",
+    },
+    coverage: {
+      title: "Current coverage",
+      text: "Available for Android and Windows, alongside Buenos Aires, Santa Fe and San Luis. Base cartography is 1:50,000 and 1:100,000, with residual 1:500,000 coverage.",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      items: [
+        {
+          question: "How many Córdoba soil series does SuelosAR include?",
+          answer: "SuelosAR includes sheets for 409 Córdoba soil series in an 833-page PDF.",
+        },
+        {
+          question: "Where can I see the Córdoba soil surveys?",
+          answer: "In SuelosAR you can browse Córdoba's soil units on the map and open the sheet for each series. The original publication belongs to INTA and the Government of Córdoba.",
+        },
+        {
+          question: "What scale is the Córdoba soil map?",
+          answer: "The cartography combines 1:50,000 and 1:100,000 scales, with residual 1:500,000 coverage where no more detailed information exists.",
+        },
+        {
+          question: "Does it work offline in Córdoba?",
+          answer: "Yes. On Android, first download the province's cartography in the app; then you can use it offline.",
+        },
+        {
+          question: "Is SuelosAR an official INTA product?",
+          answer: "No. SuelosAR is an independent project that uses public sources, without affiliation or official endorsement from INTA or the Government of Córdoba.",
+        }
+      ],
+    },
+    closing: {
+      title: "Want to consult Córdoba's soils?",
+      text: "Download SuelosAR for Android or Windows.",
+    },
+    imageAlt: "List of Córdoba soil series in SuelosAR",
+    deviceLabel: "List of Córdoba soil series in SuelosAR",
+    showcase: {
+      headline: "409 soil series.",
+      supporting: "Soil surveys by INTA and the Government of Córdoba.",
+    }
+  },
+  soilMapSanLuis: {
+    nameIndex: {
+      title: "San Luis soil series by name",
+      text: "Many series are named after a locality: Villa Mercedes, Buena Esperanza, Naschel, Quines, Arizona, Batavia or Fraga. Find yours: every sheet can be opened in SuelosAR.",
+      toggle: "View the 70 San Luis series",
+    },
+    badge: "San Luis Province",
+    title: "Soil Map of San Luis Province",
+    subtitle: "70 soil series and the composition of mapping units, based on INTA soil surveys.",
+    intro: {
+      title: "What does SuelosAR cover in San Luis?",
+      paragraph: "SuelosAR shows San Luis' soil units on the map. For 379 of them you can see which series they contain and in what percentage, and open the sheet for each of the 70 series.",
+    },
+    glossary: [
+      {
+        term: "Mapping unit",
+        description: "Each area delimited on the map. It can be a consociation, an association, a complex or a soil group.",
+      },
+      {
+        term: "Soil series",
+        description: "Classifies the soil type and its properties. The app includes 70 sheets for San Luis.",
+      },
+      {
+        term: "Composition",
+        description: "The series that make up a unit, with the percentage and phase reported by the soil survey.",
+      }
+    ],
+    inta: {
+      title: "San Luis Soil Surveys and INTA",
+      paragraph: "The information comes from INTA and the Government of San Luis Province, without implying affiliation with them.",
+      linkLabel: "Learn about the data sources.",
+    },
+    stats: [
+      {
+        value: "70",
+        label: "Soil series",
+      },
+      {
+        value: "379",
+        label: "Units with composition",
+      },
+      {
+        value: "7",
+        label: "Map sheets",
+      }
+    ],
+    usage: {
+      title: "What is it used for?",
+      items: [
+        "Identify the soils in a field or area of the province.",
+        "See the percentage of each series within a unit.",
+        "Plan crop and livestock decisions.",
+        "Support field work with GPS.",
+      ]
+    },
+    howTo: {
+      title: "How to consult it?",
+      text: "Tap a unit on the San Luis map to see its composition and landscape, and open the sheet for each series from there.",
+      linkLabel: "See all SuelosAR features.",
+    },
+    coverage: {
+      title: "Current coverage",
+      text: "Sheets: Arizona, Buena Esperanza, Concarán, Martín de Loyola y Varela, San Luis, Villa General Roca and Villa Mercedes. Available for Android and Windows, alongside Buenos Aires, Santa Fe and Córdoba.",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      items: [
+        {
+          question: "How many San Luis soil series does SuelosAR include?",
+          answer: "SuelosAR includes sheets for 70 San Luis soil series in a 144-page PDF.",
+        },
+        {
+          question: "Which San Luis soil surveys are available?",
+          answer: "Unit composition comes from seven sheets: Arizona, Buena Esperanza, Concarán, Martín de Loyola y Varela, San Luis, Villa General Roca and Villa Mercedes.",
+        },
+        {
+          question: "What information does each unit show?",
+          answer: "The unit type, its series with their percentage and phase, and the landscape description, when the source reports them.",
+        },
+        {
+          question: "Does it work offline in San Luis?",
+          answer: "Yes. On Android, first download the province's cartography in the app; then you can use it offline.",
+        },
+        {
+          question: "Is SuelosAR an official INTA product?",
+          answer: "No. SuelosAR is an independent project, without affiliation or official endorsement from INTA or the Government of San Luis.",
+        }
+      ],
+    },
+    closing: {
+      title: "Want to consult San Luis' soils?",
+      text: "Download SuelosAR for Android or Windows.",
+    },
+    imageAlt: "List of San Luis soil series in SuelosAR",
+    deviceLabel: "List of San Luis soil series in SuelosAR",
+    showcase: {
+      headline: "70 soil series.",
+      supporting: "With the composition of each mapping unit.",
+    }
   },
   downloadUnavailable: {
     eyebrow: "Download temporarily unavailable",
@@ -663,12 +1105,12 @@ const en: Dictionary = {
   },
   cta: {
     title: "Take official soil cartography into the field.",
-    description: "Download SuelosAR and consult soil cartography for Buenos Aires, Santa Fe and Córdoba, even offline.",
+    description: "Download SuelosAR and consult soil cartography for Buenos Aires, Santa Fe, Córdoba and San Luis, even offline.",
     downloadAndroid: "Download for Android",
     downloadOfflineApk: "Download Offline APK",
     downloadWindows: "Download for Windows",
     trustLabel: "Trusted information",
-    badges: ["Buenos Aires, Santa Fe and Córdoba", "Based on official INTA soil cartography", "Works offline"],
+    badges: ["Buenos Aires, Santa Fe, Córdoba and San Luis", "Based on official INTA soil cartography", "Works offline"],
     provincesLinkLabel: "Explore provinces",
   },
   footer: {
@@ -693,7 +1135,6 @@ const en: Dictionary = {
     dataSource: "Official soil cartography published by INTA.",
     disclaimer: "SuelosAR is an independent project and is not affiliated with or officially endorsed by INTA.",
     coverageLabel: "Current coverage",
-    coverage: "Buenos Aires, Santa Fe and Córdoba.",
     futureCoverage: "Coverage may change between versions.",
     contactTitle: "Contact",
     github: "GitHub",
@@ -737,11 +1178,11 @@ const en: Dictionary = {
       },
       dataSources: {
         title: "Soil Cartography Sources",
-        intro: "SuelosAR organizes and presents soil cartography for Buenos Aires and Santa Fe Provinces for easier consultation on Android and Windows devices.",
+        intro: "SuelosAR organizes and presents soil cartography for Buenos Aires, Santa Fe, Córdoba and San Luis Provinces for easier consultation on Android and Windows devices.",
         sections: [
-          { heading: "Cartographic source", paragraphs: ["Soil information for Buenos Aires Province is based on official cartography published by Argentina’s National Agricultural Technology Institute (INTA).", "Soil information for Santa Fe Province comes from the consolidated soil series document prepared by INTA EEA Rafaela."] },
+          { heading: "Cartographic source", paragraphs: ["Soil information for Buenos Aires Province is based on official cartography published by Argentina’s National Agricultural Technology Institute (INTA).", "Soil information for Santa Fe Province comes from the consolidated soil series document prepared by INTA EEA Rafaela.", "Soil information for Córdoba Province comes from the Córdoba soil surveys by INTA and the Government of Córdoba.", "Soil information for San Luis Province comes from INTA and the Government of San Luis Province; unit composition was taken from INTA soil surveys."] },
           { heading: "Ownership", paragraphs: ["Original data, documents, names and materials belong to their respective organizations and owners. Their inclusion in SuelosAR does not transfer ownership or imply sponsorship."] },
-          { heading: "Current coverage", paragraphs: ["The current version covers Buenos Aires and Santa Fe Provinces. Coverage may expand in future releases when suitable sources are available and their technical integration is complete."] },
+          { heading: "Current coverage", paragraphs: ["The current version covers Buenos Aires, Santa Fe, Córdoba and San Luis Provinces. Coverage may expand in future releases when suitable sources are available and their technical integration is complete."] },
           { heading: "Updates and verification", paragraphs: ["Date, scale and accuracy depend on each original source. For critical decisions, users should also consult the corresponding official publication and verify information in the field."] },
         ],
       },

@@ -17,7 +17,7 @@ Esta guía describe la implementación que existe en este repositorio. Antes de 
 - Es el sitio web público de SuelosAR, construido con Next.js App Router. No es el repositorio Flutter de la aplicación de escritorio/móvil.
 - El contenido público presenta la app, sus plataformas, provincias y páginas explicativas de cartografía.
 - Los datos cartográficos pertenecen a sus organizaciones de origen. SuelosAR es un proyecto independiente y no está afiliado institucionalmente al INTA.
-- La app cubre Buenos Aires, Santa Fe y Córdoba. En este sitio hay páginas provinciales publicadas para Buenos Aires y Santa Fe; Córdoba está en el catálogo como provincia en preparación y no tiene ruta pública propia. No enlazar ni crear una página Córdoba vacía.
+- La app cubre Buenos Aires, Santa Fe, Córdoba y San Luis, y las cuatro tienen página provincial.
 - La hoja de ruta de la home presenta Córdoba como disponible en la app y Entre Ríos como próximo objetivo. Esto no promete una fecha ni significa que haya cobertura o página publicada para Entre Ríos.
 - `README.md` puede quedarse atrás respecto de cambios recientes de cobertura. Para modificar datos actuales, contrastar `lib/i18n/dictionaries.ts`, `lib/provinces.ts`, `lib/stats.ts` y el código de la app cuando corresponda; no inventar cifras.
 
@@ -34,9 +34,11 @@ Esta guía describe la implementación que existe en este repositorio. Antes de 
 | Ruta | Implementación | Función |
 | --- | --- | --- |
 | `/` | `app/page.tsx` | Home: Hero, Features/roadmap/Product Tour, galería, FAQ y CTA. Server Component que obtiene metadatos de releases y pasa etiquetas al Hero. |
-| `/mapas-de-suelos` | `app/mapas-de-suelos/page.tsx`, `components/catalog/soil-map-catalog.tsx` | Catálogo provincial localizado. Buenos Aires y Santa Fe enlazan a páginas existentes; Córdoba se muestra sin anchor mientras no esté publicada. |
+| `/mapas-de-suelos` | `app/mapas-de-suelos/page.tsx`, `components/catalog/soil-map-catalog.tsx` | Catálogo provincial localizado. Las cuatro provincias enlazan a su página; incluye un bloque breve de texto. |
 | `/mapa-suelos-buenos-aires` | `app/mapa-suelos-buenos-aires/page.tsx` | Página SEO de Buenos Aires; metadata propia, JSON-LD y contenido compartido. |
 | `/mapa-suelos-santa-fe` | `app/mapa-suelos-santa-fe/page.tsx` | Página SEO de Santa Fe; metadata propia, JSON-LD y contenido compartido. |
+| `/mapa-suelos-cordoba` | `app/mapa-suelos-cordoba/page.tsx` | Página SEO de Córdoba; metadata propia, JSON-LD y contenido compartido. |
+| `/mapa-suelos-san-luis` | `app/mapa-suelos-san-luis/page.tsx` | Página SEO de San Luis; metadata propia, JSON-LD y contenido compartido. |
 | `/data-sources` | `app/data-sources/page.tsx` | Procedencia y descripción de fuentes. |
 | `/privacy`, `/terms`, `/disclaimer` | `app/{privacy,terms,disclaimer}/page.tsx` | Páginas legales con `components/legal/legal-page.tsx`. |
 | `/download/[platform]` | `app/download/[platform]/route.ts` | GET/HEAD resuelven el asset actual y redirigen; no hacen proxy del instalador. |
@@ -78,7 +80,7 @@ Otros endpoints de descubrimiento son `app/sitemap.ts`, `app/robots.ts`, `app/ma
 ## 7. Features, roadmap y Product Tour
 
 - `components/features/features.tsx` junta introducción, cifras, roadmap, seis capítulos del tour y escena de vinculación.
-- Estadísticas verificadas viven en `lib/stats.ts`: 386 Cartas de Suelo Buenos Aires, 213 series Santa Fe y 409 series Córdoba son unidades diferentes. No sumarlas como si fueran el mismo tipo de dato. El contador de cobertura de la home termina en tres provincias.
+- Estadísticas verificadas viven en `lib/stats.ts`: 386 Cartas de Suelo Buenos Aires, 213 series Santa Fe, 409 series Córdoba y 70 series San Luis son unidades diferentes. No sumarlas como si fueran el mismo tipo de dato. El contador de cobertura de la home termina en cuatro provincias.
 - `components/features/province-roadmap.tsx` solo presenta: Buenos Aires (Vinculación entre dispositivos), Santa Fe (Descarga bajo demanda), Córdoba (Nuevo motor de render) y Entre Ríos como próximo objetivo. Traducciones/estados vienen de `dictionary.features.roadmap`.
 - Animación actual del roadmap: dispara al entrar en viewport mediante `onViewportEnter` y `viewport={{ once: true, amount: 0.55 }}`. `hasAnimatedStatsRef` impide repetirla al volver a entrar. No usa progreso ligado al scroll ni intercepta rueda/touch. El primer conector BA→Santa Fe tiene `duration: 0.8s`, `delay: 0.35s` y easing `[0.22, 1, 0.36, 1]`; al llegar activa Santa Fe, espera `160ms` y empieza Santa Fe→Córdoba a `1.2s` con el mismo easing. Al llegar activa Córdoba. Los hitos aparecen escalonados; con movimiento reducido se muestran estados finales sin la secuencia. El conector a Río Negro nunca se pinta y el nodo permanece `next`/flecha gris. Si se toca el ritmo, cambiar solo el tramo solicitado.
 - `FeatureStory` (`components/features/feature-story.tsx`) es un capítulo memoizado con texto, progreso local y captura móvil. El orden está en `featureOrder`; imágenes y alts vienen de `featureImages` y `lib/i18n/dictionaries.ts`.
@@ -88,11 +90,11 @@ Otros endpoints de descubrimiento son `app/sitemap.ts`, `app/robots.ts`, `app/ma
 
 ## 8. Catálogo y páginas provinciales
 
-- `lib/provinces.ts` es el registro tipado compartido. `availability: "available"` requiere ruta, clave de contenido e imágenes; `"coming-soon"` no admite ruta. Córdoba está hoy `coming-soon` en catálogo, aun cuando la app ya incluya su cartografía.
+- `lib/provinces.ts` es el registro tipado compartido. `availability: "available"` requiere ruta, clave de contenido e imágenes; `"coming-soon"` no admite ruta. Si falta `imageSrc`, la página muestra la silueta. `lib/soil-names.ts` tiene los nombres de cartas y series tomados de la app; importarlo solo desde páginas de servidor.
 - Siluetas SVG en `public/images/provinces/`. No reemplazar ni alterar geometría verificada por cambios de presentación. Las imágenes usadas por páginas están bajo `public/images/screenshots/`.
 - `components/catalog/soil-map-catalog.tsx` itera configuración y copy localizado. Una provincia disponible es un `<Link>` con destino real; una próxima aparece en contenedor no interactivo. La última tarjeta de una lista impar se centra en desktop.
 - `components/soil-map/soil-map-content.tsx` comparte estructura de landing provincial: hero/captura, datos, glosario, cobertura, FAQ y CTA. Contenido sale del diccionario y de `ProvinceConfig`.
-- Las rutas publicadas son exactamente las de `buenosAiresProvince.path` y `santaFeProvince.path`. No modificar página/canonicals de una provincia para agregar otra; primero se necesita contenido verificado y luego registrar ruta real.
+- Las rutas publicadas son exactamente las de `publishedProvinces`. No modificar página/canonicals de una provincia para agregar otra; primero se necesita contenido verificado y luego registrar ruta real.
 
 ## 9. Descargas y versiones
 

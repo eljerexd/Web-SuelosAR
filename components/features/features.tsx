@@ -3,13 +3,13 @@
 import { animate, AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { useI18n } from "@/components/i18n/i18n-provider";
 import { ImageLightbox } from "@/components/ui/image-lightbox";
 import { LaptopMockup } from "@/components/ui/laptop-mockup";
 import { getActiveFeatureIndex } from "@/lib/product-tour-scroll";
-import { buenosAiresProvince, santaFeProvince } from "@/lib/provinces";
+import { publishedProvinces } from "@/lib/provinces";
 import { homeStats } from "@/lib/stats";
 import { DeviceLinkingScene } from "./device-linking-scene";
 import { FeatureStory } from "./feature-story";
@@ -151,13 +151,14 @@ export function Features() {
           <h2 id="features-title" className="text-4xl font-bold tracking-[-0.045em] text-[var(--on-surface)] sm:text-5xl">{dictionary.features.title}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[var(--on-surface-variant)] sm:text-lg sm:leading-8">
             {dictionary.features.subtitle.beforeProvinces}
-            <Link href={buenosAiresProvince.path} className="rounded-sm underline decoration-[var(--outline-variant)] underline-offset-4 transition-colors hover:text-[var(--primary)] hover:decoration-[var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]">
-              {dictionary.features.roadmap.buenosAires}
-            </Link>
-            {dictionary.features.subtitle.conjunction}
-            <Link href={santaFeProvince.path} className="rounded-sm underline decoration-[var(--outline-variant)] underline-offset-4 transition-colors hover:text-[var(--primary)] hover:decoration-[var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]">
-              {dictionary.features.roadmap.santaFe}
-            </Link>
+            {publishedProvinces.map(({ slug, path, catalogKey }, index) => (
+              <Fragment key={slug}>
+                {index === 0 ? null : index === publishedProvinces.length - 1 ? dictionary.features.subtitle.lastConjunction : dictionary.features.subtitle.conjunction}
+                <Link href={path} className="rounded-sm underline decoration-[var(--outline-variant)] underline-offset-4 transition-colors hover:text-[var(--primary)] hover:decoration-[var(--primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]">
+                  {dictionary.catalog.cards[catalogKey].title}
+                </Link>
+              </Fragment>
+            ))}
             {dictionary.features.subtitle.afterProvinces}
           </p>
           <p className="mt-7 text-center text-sm font-medium text-[var(--on-surface-variant)] opacity-80 sm:mt-8">{dictionary.features.statisticsIntro}</p>
@@ -171,12 +172,11 @@ export function Features() {
             </span>
           </div>
 
-          <div className="mt-8 grid grid-cols-[minmax(0,1fr)_1px_minmax(0,1fr)_1px_minmax(0,1fr)] items-center justify-center gap-2 sm:gap-6">
+          <div className="mt-8 grid grid-cols-2 items-start justify-center gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-0 sm:divide-x sm:divide-[var(--outline-variant)]">
             <Statistic value={homeStats.soilMaps.buenosAires} label={dictionary.features.statistics.buenosAires.label} />
-            <div className="h-9 w-px bg-[var(--outline-variant)] sm:h-10" aria-hidden="true" />
             <Statistic value={homeStats.soilMaps.santaFe} label={dictionary.features.statistics.santaFe.label} />
-            <div className="h-9 w-px bg-[var(--outline-variant)] sm:h-10" aria-hidden="true" />
             <Statistic value={homeStats.soilMaps.cordoba} label={dictionary.features.statistics.cordoba.label} />
+            <Statistic value={homeStats.soilMaps.sanLuis} label={dictionary.features.statistics.sanLuis.label} />
           </div>
 
           {/* Start the count-up and roadmap sequence only when the roadmap itself enters view. */}

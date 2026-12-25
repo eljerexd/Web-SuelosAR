@@ -52,25 +52,12 @@ export function SoftwareApplicationJsonLd() {
           availability: "https://schema.org/OnlineOnly",
         },
         publisher: { "@id": organizationId },
-        areaServed: [
-          {
-            "@type": "AdministrativeArea",
-            name: "Provincia de Buenos Aires",
-            containedInPlace: {
-              "@type": "Country",
-              name: "Argentina",
-            },
-          },
-          {
-            "@type": "AdministrativeArea",
-            name: "Provincia de Santa Fe",
-            containedInPlace: {
-              "@type": "Country",
-              name: "Argentina",
-            },
-          },
-        ],
-        description: "Aplicación GIS independiente para consultar mapas de suelos, Cartas de Suelo y series de suelo de las Provincias de Buenos Aires y Santa Fe, basados en cartografía publicada por el INTA.",
+        areaServed: ["Buenos Aires", "Santa Fe", "Córdoba", "San Luis"].map((name) => ({
+          "@type": "AdministrativeArea",
+          name: `Provincia de ${name}`,
+          containedInPlace: { "@type": "Country", name: "Argentina" },
+        })),
+        description: "Aplicación GIS independiente para consultar mapas de suelos, Cartas de Suelo y series de suelo de las Provincias de Buenos Aires, Santa Fe, Córdoba y San Luis, basados en cartografía del INTA y organismos provinciales.",
       },
     ],
   };

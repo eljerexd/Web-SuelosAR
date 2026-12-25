@@ -6,16 +6,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Significant content/link changes verified in Git, not production deployment dates.
   // Keep dates explicit; omit lastModified for routes without a verified date.
   const lastModifiedByRoute: Partial<Record<string, string>> = {
-    "": "2026-11-05", // e9e1ff5: meaningful homepage copy and provincial discovery links.
-    "/mapa-suelos-buenos-aires": "2026-11-05", // e9e1ff5: provincial title, description, and copy.
-    "/mapa-suelos-santa-fe": "2026-11-05", // e9e1ff5: provincial coverage and document description.
-    "/mapas-de-suelos": "2026-10-31", // c556fc5: catalog route created.
+    "": "2026-12-25", // San Luis coverage and links to every provincial page.
+    "/mapa-suelos-buenos-aires": "2026-12-25", // Patagones and Villarino series sheets.
+    "/mapa-suelos-santa-fe": "2026-12-25", // Title and coverage copy.
+    "/mapa-suelos-cordoba": "2026-12-25", // Page created.
+    "/mapa-suelos-san-luis": "2026-12-25", // Page created.
+    "/mapas-de-suelos": "2026-12-25", // Four provinces and explanatory text.
     "/privacy": "2026-11-05", // 27bdb02: substantial privacy policy rewrite.
     "/terms": "2026-07-15", // 552ee17: current terms content.
-    "/data-sources": "2026-09-13", // b83410f: Santa Fe provenance and coverage.
+    "/data-sources": "2026-12-25", // Córdoba and San Luis provenance.
     "/disclaimer": "2026-07-15", // 552ee17: current disclaimer content.
   };
-  const routes = ["", "/mapa-suelos-buenos-aires", "/mapa-suelos-santa-fe", "/mapas-de-suelos", "/privacy", "/terms", "/data-sources", "/disclaimer"];
+  const routes = ["", "/mapa-suelos-buenos-aires", "/mapa-suelos-santa-fe", "/mapa-suelos-cordoba", "/mapa-suelos-san-luis", "/mapas-de-suelos", "/privacy", "/terms", "/data-sources", "/disclaimer"];
 
   return routes.map((route) => ({
     url: `${siteConfig.url}${route}`,

@@ -11,7 +11,7 @@ import { LaptopMockup } from "@/components/ui/laptop-mockup";
 import { GooglePlayIcon, PlatformIcon } from "@/components/ui/platform-icon";
 import { ANDROID_DOWNLOAD_URL, WINDOWS_DOWNLOAD_URL } from "@/lib/downloads";
 import { recordAndroidPlayButtonClick } from "@/lib/android-play-click";
-import { defaultHeroImageClassName, getCrossProvince, type ProvinceConfig } from "@/lib/provinces";
+import { defaultHeroImageClassName, getOtherProvinces, type ProvinceConfig } from "@/lib/provinces";
 
 const downloadButtonClass = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--primary)] py-3 pl-4 pr-6 text-sm font-semibold text-[var(--on-primary)] shadow-[0_8px_22px_rgb(47_104_66/0.13)] transition-[box-shadow,filter] duration-300 hover:brightness-105 hover:shadow-[0_12px_28px_rgb(47_104_66/0.18)]";
 const cardClass = "rounded-[2rem] border border-[var(--outline-variant)] bg-[var(--surface-container)]/72 shadow-[var(--shadow-soft)]";
@@ -28,13 +28,15 @@ const glossaryIcons = [Layers, Tag, FileText] as const;
 
 interface SoilMapContentProps {
   province: ProvinceConfig;
+  /** Survey and series names available for the province, rendered in the initial HTML. */
+  names: readonly string[];
 }
 
-export function SoilMapContent({ province }: SoilMapContentProps) {
+export function SoilMapContent({ province, names }: SoilMapContentProps) {
   const reducedMotion = useReducedMotion();
   const { dictionary } = useI18n();
   const soilMap = dictionary[province.dictionaryKey];
-  const crossProvince = getCrossProvince(province);
+  const otherProvinces = getOtherProvinces(province);
   const heroImageSrc = province.heroImageSrc ?? province.imageSrc;
 
   return (
@@ -42,7 +44,7 @@ export function SoilMapContent({ province }: SoilMapContentProps) {
       {/* 1. Hero */}
       <section className={`relative isolate overflow-hidden px-5 pt-14 sm:px-8 sm:pt-16 lg:pt-20 ${province.heroScreenshot ? "pb-20 sm:flex sm:min-h-[76svh] sm:flex-col sm:justify-center sm:pb-24 lg:min-h-[92svh] lg:pb-28" : "pb-14 sm:pb-16"}`}>
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_0%,var(--hero-glow)_0%,transparent_46%)] opacity-70 dark:opacity-40" aria-hidden="true" />
-        {province.heroScreenshot ? (
+        {province.heroScreenshot && heroImageSrc ? (
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, scale: 1.04 }}
@@ -100,7 +102,7 @@ export function SoilMapContent({ province }: SoilMapContentProps) {
 
       {/* Qué es + INTA: bloque informativo principal, con glosario visual, stats y una captura */}
       <section className="px-5 pb-14 sm:px-8 sm:pb-16">
-        {province.heroScreenshot ? (
+        {province.heroScreenshot && province.imageSrc ? (
           <div className="mx-auto w-full max-w-5xl">
             <motion.div
               className="mx-auto max-w-2xl text-center"
@@ -218,9 +220,18 @@ export function SoilMapContent({ province }: SoilMapContentProps) {
                 whileHover={reducedMotion ? undefined : { y: -4, transition: { duration: 0.22, ease: easing } }}
               >
                 <div className="pointer-events-none absolute inset-x-6 -bottom-4 -z-10 h-16 rounded-full bg-[var(--primary)] opacity-[0.14] blur-[42px] dark:opacity-[0.1]" aria-hidden="true" />
-                <ImageLightbox src={province.imageSrc} alt={soilMap.imageAlt}>
-                  <LaptopMockup screenSrc={province.imageSrc} screenAlt={soilMap.imageAlt} deviceLabel={soilMap.deviceLabel} className="w-full" />
-                </ImageLightbox>
+                {province.imageSrc ? (
+                  <ImageLightbox src={province.imageSrc} alt={soilMap.imageAlt}>
+                    <LaptopMockup screenSrc={province.imageSrc} screenAlt={soilMap.imageAlt} deviceLabel={soilMap.deviceLabel} className="w-full" />
+                  </ImageLightbox>
+                ) : (
+                  <div
+                    role="img"
+                    aria-label={soilMap.imageAlt}
+                    className="mx-auto h-72 w-full max-w-sm bg-[var(--primary)] sm:h-96"
+                    style={{ mask: `url("${province.silhouetteSrc}") center / contain no-repeat`, WebkitMask: `url("${province.silhouetteSrc}") center / contain no-repeat` }}
+                  />
+                )}
               </motion.div>
             </div>
 
@@ -287,6 +298,20 @@ export function SoilMapContent({ province }: SoilMapContentProps) {
         </motion.div>
       </section>
 
+      {/* Listado de cartas y series: siempre en el HTML; se despliega sin JavaScript */}
+      <section className="px-5 pb-14 sm:px-8 sm:pb-16" aria-labelledby="listado-title">
+        <div className={`mx-auto w-full max-w-5xl ${cardClass} p-6 sm:p-10`}>
+          <h2 id="listado-title" className={h2Class}>{soilMap.nameIndex.title}</h2>
+          <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--on-surface-variant)]">{soilMap.nameIndex.text}</p>
+          <details className="mt-5">
+            <summary className="w-fit cursor-pointer rounded-md py-2 text-sm font-semibold text-[var(--primary)]">{soilMap.nameIndex.toggle}</summary>
+            <ul className="mt-4 columns-2 gap-x-6 text-sm leading-6 text-[var(--on-surface-variant)] sm:columns-3 lg:columns-4">
+              {names.map((name) => <li key={name} className="break-inside-avoid">{name}</li>)}
+            </ul>
+          </details>
+        </div>
+      </section>
+
       {/* FAQ — siempre presente en el HTML, sin depender de interacción JS */}
       <section id="preguntas-frecuentes" className="px-5 pb-14 sm:px-8 sm:pb-16" aria-labelledby="preguntas-frecuentes-title">
         <div className="mx-auto w-full max-w-4xl">
@@ -343,13 +368,12 @@ export function SoilMapContent({ province }: SoilMapContentProps) {
             <Link href="/" className={linkClass}>{dictionary.legal.backHome}</Link>
             {" · "}
             <Link href="/data-sources" className={linkClass}>{dictionary.footer.dataSourcesTitle}</Link>
-            {crossProvince ? (
-              <>
-                {" · "}
-                <Link href={crossProvince.path} className={linkClass}>{soilMap.closing.crossLinkLabel}</Link>
-              </>
-            ) : null}
           </p>
+          <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            {otherProvinces.map(({ slug, path, catalogKey }) => (
+              <li key={slug}><Link href={path} className={linkClass}>{dictionary.catalog.provinceLinkPrefix} {dictionary.catalog.cards[catalogKey].title}</Link></li>
+            ))}
+          </ul>
         </motion.div>
       </section>
     </main>
