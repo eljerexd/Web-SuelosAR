@@ -26,7 +26,7 @@ if requests == 1 then redis.call("EXPIRE", KEYS[1], ARGV[1]) end
 return requests > tonumber(ARGV[2]) and 0 or 1
 `;
 
-function argentinaDateKey(date = new Date()) {
+export function argentinaDateKey(date = new Date()) {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/Argentina/Buenos_Aires",
     year: "numeric",
